@@ -154,3 +154,10 @@ section>.safebox{margin-top:14px}
 .si .ic{width:44px;height:44px;flex:none;border-radius:14px;background:#E6F1EC;display:grid;place-items:center}
 .si>span:last-child{color:var(--mut);padding-top:2px}.si b{color:var(--ink)}
 .si b{display:block;color:var(--ink);font-size:17px}
+/* v2.1 mobile: first screen = text + buttons only, calculator starts below the fold; more air between blocks */
+@media (max-width:899px){
+  .hero-grid{gap:44px}
+  .hero-text{min-height:calc(100svh - 190px);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding-bottom:12px}
+}
+@media (max-width:719px){section.wrap{padding-top:76px}.fin{padding-top:76px}.trust{margin-bottom:4px}}
+.hero-text>.badge{align-self:flex-start}
