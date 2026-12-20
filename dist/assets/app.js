@@ -46,6 +46,25 @@
   });
   document.addEventListener('submit', function (e) { if (e.target.matches('form.calc')) e.preventDefault(); });
 
+
+  // Home page: both countries are in the page, the Russia / UAE switch swaps them in place.
+  var views = document.querySelectorAll('[data-cv]');
+  if (views.length) {
+    var show = function (c) { views.forEach(function (v) { v.hidden = v.dataset.cv !== c; }); };
+    var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (x) {}
+    var ruTz = /^(Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Kirov|Astrakhan|Saratov|Ulyanovsk|Simferopol)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/;
+    var start = location.hash === '#ru' ? 'ru' : location.hash === '#uae' ? 'ae' : ruTz.test(tz) ? 'ru' : 'ae';
+    show(start);
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-cv] .seg a');
+      if (!a) return;
+      e.preventDefault();
+      var c = /russia/.test(a.getAttribute('href')) ? 'ru' : 'ae';
+      show(c);
+      history.replaceState(null, '', c === 'ru' ? '#ru' : '#uae');
+    });
+  }
+
   paint();
   fetch('/rates.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     if (j && j.ru && j.ru.rub_per_inr > 0.4 && j.ru.rub_per_inr < 2 && j.ae && j.ae.inr_per_aed_market > 10) { R = { ru: j.ru, ae: j.ae, fallback: false }; paint(); }
