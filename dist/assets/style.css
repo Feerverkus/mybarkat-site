@@ -27,7 +27,10 @@ img,svg{display:block}
 .btn-l{border:1px solid #CFC5AE;color:var(--ink);font-weight:600;background:transparent}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 /* hero */
-.hero{background:var(--g);color:var(--cream);position:relative;overflow:hidden}
+.hero{background:var(--g);color:var(--cream);position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media (min-width:900px){.hero{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px)}}
+.hero>.wrap{flex:1;display:flex;flex-direction:column;width:100%;box-sizing:border-box}
+.hero-grid{flex:1}
 .hero .mandala{position:absolute;right:-180px;top:-120px;width:560px;height:560px;opacity:.16;pointer-events:none}
 nav.top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:18px 0;position:relative}
 .top .langsel{order:2;justify-self:end}
@@ -65,7 +68,8 @@ h1 em{font-style:normal;color:var(--gold)}
 .calc .btn{display:flex;width:100%;margin-top:16px}
 .note{margin:12px 0 0;font-size:12px;color:#8FA79B}
 /* sections */
-section{padding:64px 0 0}section.wrap{padding:64px 20px 0}
+section{padding:64px 0 0}section.wrap{padding:88px 20px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+section.wrap>*{width:100%}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
 h2{margin:8px 0 0;font-size:clamp(28px,6vw,40px);line-height:1.1;letter-spacing:-.03em}
 h3{margin:14px 0 0;font-size:19px;letter-spacing:-.01em}
@@ -92,7 +96,11 @@ h3{margin:14px 0 0;font-size:19px;letter-spacing:-.01em}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:56px;padding:14px 18px;font-weight:600}
 .faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";font-size:22px;color:var(--amber)}.faq details[open] summary:after{content:"−"}
 .faq details p{margin:0;padding:0 18px 16px;color:var(--mut);font-size:15px}
-.final{background:var(--g);color:var(--cream);border-radius:28px;padding:34px 24px;text-align:center;position:relative;overflow:hidden;margin:64px 0 56px}
+.fin{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-top:40px;padding-bottom:40px;box-sizing:border-box}
+.final{background:var(--g);color:var(--cream);border-radius:28px;padding:64px 24px;text-align:center;position:relative;overflow:hidden;width:100%;min-height:min(560px,80svh);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+.final .mandala-f{position:absolute;left:50%;top:50%;width:max(110%,640px);aspect-ratio:1;transform:translate(-50%,-50%);opacity:.14;pointer-events:none}
+.final .mandala-f svg{width:100%;height:100%}
+.final>*:not(.mandala-f){position:relative}
 .final:before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:radial-gradient(circle at 10px 5px,#F2A007 5px,transparent 5.5px) 0 0/20px 16px repeat-x,radial-gradient(circle at 10px 10px,#F2C14E 3px,transparent 3.5px) 10px 0/20px 16px repeat-x}
 .final h2 span{color:var(--gold)}.final .row{justify-content:center;margin-top:24px}
 footer{background:#071E18;color:#9FB5AA;font-size:14px}footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
@@ -125,3 +133,5 @@ html:lang(ml) h1{font-size:clamp(28px,6.5vw,46px)}
 [dir="rtl"] .big{text-align:right}
 html:lang(ml) h1,html:lang(ml) h2,html:lang(ml) h3,html:lang(ml) p,html:lang(ml) .badge,html:lang(ml) .btn,html:lang(ml) b{overflow-wrap:anywhere}
 .badge{max-width:100%}
+
+@media (max-width:899px){.hero-text{min-height:calc(100svh - 190px);display:flex;flex-direction:column;justify-content:center}.hero .calc{margin-bottom:24px}}
