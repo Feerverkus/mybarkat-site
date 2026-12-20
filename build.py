@@ -208,14 +208,23 @@ def faq_ld(items):
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Barkat", "url": SITE, "logo": f"{SITE}/assets/icon-512.png", "sameAs": [CH], "contactPoint": [{"@type": "ContactPoint", "contactType": "customer support", "url": MGR}]}
 
-def common_tail(L):
-    safe = ''.join(f'<div class="card safe">{icon(P[k], "#0B5D45", 24)}<span>{t}</span></div>' for k, t in L['safe'])
+ARCH = '<svg class="arch" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#B06A00" stroke-width="2"><path d="M30 200V110Q30 40 100 20Q170 40 170 110V200"/><path d="M55 200V118Q55 62 100 46Q145 62 145 118V200"/><circle cx="100" cy="12" r="5"/></svg>'
+
+def common_tail(L, hi=None):
+    items = ''.join(f'<div class="si"><span class="ic">{icon(P[k], "#0B5D45", 22)}</span><span>{t}</span></div>' for k, t in L['safe'])
+    safebox = f'<div class="safebox"><h3>{L["never"]}</h3><div class="sl">{items}</div></div>'
+    if hi:
+        geo = f'<div class="geo">{ARCH}<h3>{hi[0]}</h3><p>{hi[1]}</p><a class="btn btn-d" href="{hi[3]}">{hi[2]}</a></div>'
+        safe_sec = f'<section class="wrap"><div class="eyebrow">{L["safety"]}</div><div class="pair">{geo}{safebox}</div></section>'
+    else:
+        safe_sec = f'<section class="wrap"><div class="eyebrow">{L["safety"]}</div>{safebox}</section>'
+
     ico = [f'<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#F2C14E"><path d="{TG}"/></svg>', icon(P['phone'], size=22), icon(P['down'], size=22)]
     apps = ''
     for i, (t, p, b, href) in enumerate(L['apps']):
         dark = i == 0
         apps += f'<div class="card{" dark" if dark else ""}" style="display:flex;flex-direction:column;align-items:flex-start"><span class="ico">{ico[i]}</span><h3>{t}</h3><p style="flex:1">{p}</p><a class="btn {"btn-g" if dark else "btn-d"}" style="margin-top:16px" href="{href}">{b}</a></div>'
-    return f'''<section class="wrap"><div class="eyebrow">{L['safety']}</div><h2>{L['never']}</h2><div class="grid">{safe}</div></section>
+    return safe_sec + f'''
 <section class="wrap" id="install"><div class="eyebrow">{L['app']}</div><h2>{L['app_h']}</h2><div class="grid">{apps}</div>
 <a class="chan" href="{CH}"><span style="display:flex;align-items:center;gap:12px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#0B5D45"><path d="{TG}"/></svg>{L['chan'][0]}</span><b>{L['chan'][1]}</b></a></section>'''
 
@@ -250,8 +259,7 @@ def _country_main(c, lg, navpath=None):
 <section class="wrap"><div class="eyebrow">{L['topup']}</div><h2>{D['topup_h']}</h2><div class="grid">{top}</div></section>
 <section class="wrap"><div class="panel"><div><div class="eyebrow" style="color:var(--gold2)">{L['rate_today']}</div><h2>{D['rate_h']}</h2><div class="big num" data-r="{D['big']}"></div><p style="margin:4px 0 0;color:var(--sub)">{D['rate_note']}</p><p style="margin:14px 0 0"><a href="{D['rate_link'][0]}" style="color:var(--gold2)">{D['rate_link'][1]}</a></p></div>
 <div><div class="tbl">{rows}</div><p class="note">{L['approx']}</p></div></div></section>
-<section class="wrap"><div class="sand"><div><h2 style="margin:0;font-size:clamp(24px,5.5vw,32px)">{hi[0]}</h2><p>{hi[1]}</p></div><a class="btn btn-d" href="{hi[3]}">{hi[2]}</a></div></section>
-{common_tail(L)}
+{common_tail(L, hi)}
 <section class="wrap faq"><h2>{L['questions']}</h2>{faq_html(D['faq'])}</section>'''
 
 def country_page(c, lg):
