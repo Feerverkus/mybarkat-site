@@ -133,7 +133,7 @@ COUNTRY.update(_C)
 LANGS = {'en': EN, 'ru': RU, **_X}
 for k, nm in (('en', ('Russia', 'UAE')), ('ru', ('Россия', 'ОАЭ')), ('hi', ('रूस', 'UAE')), ('ml', ('റഷ്യ', 'UAE')), ('ur', ('روس', 'UAE'))):
     LANGS[k]['c_ru'], LANGS[k]['c_ae'] = nm
-LNAME = [('en', 'English'), ('ru', 'Русский'), ('hi', 'हिन्दी'), ('ml', 'മലയാളം'), ('ur', 'اردو')]
+LNAME = [('en', 'English'), ('hi', 'हिन्दी'), ('ml', 'മലയാളം'), ('ur', 'اردو'), ('ru', 'Русский')]
 GROUP_RU = {'en': '/russia-to-india', 'ru': '/ru/russia-to-india', 'hi': '/hi/russia-to-india', 'ml': '/ml/russia-to-india', 'ur': '/ur/russia-to-india'}
 GROUP_AE = {'en': '/uae-to-india', 'hi': '/hi/uae-to-india', 'ml': '/ml/uae-to-india', 'ur': '/ur/uae-to-india'}
 SWITCH = {'/': {'en': '/', 'ru': '/ru/russia-to-india', 'hi': '/hi/uae-to-india', 'ml': '/ml/uae-to-india', 'ur': '/ur/uae-to-india'},
