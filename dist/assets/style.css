@@ -201,3 +201,5 @@ section>.safebox{margin-top:32px}
   #install .card p{margin-top:12px}
 }
 @media (max-width:719px){.big{font-size:clamp(28px,9vw,40px);white-space:nowrap}.geo .arch{width:120px;opacity:.28;right:-24px;bottom:-24px}.geo p{padding-right:24px}}
+/* v3.1 desktop: more air between blocks */
+@media (min-width:720px){section.wrap{padding-top:160px}.fin{padding-top:160px;padding-bottom:104px}.grid,.pair{margin-top:40px}section>.safebox{margin-top:40px}.faq h2{margin-bottom:32px}.hero-grid{padding-bottom:88px}}
