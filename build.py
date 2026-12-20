@@ -3,13 +3,14 @@
 import html, json, os, shutil, datetime
 
 SITE = 'https://mybarkat.com'
-BOT = 'https://t.me/BarkatBot'
+BOT = 'https://t.me/barkat_help'   # no bot yet: send-money buttons go to support (manager)
 MGR = 'https://t.me/barkat_help'
 CH = 'https://t.me/barkat_app'
-APP_URL = '#install'   # web app (PWA) address from Arseniy
-APK_URL = '#apk'       # APK download address from Arseniy
+APP_URL = 'https://t.me/barkat_help'   # TODO: web app (PWA) address from Arseniy
+APK_URL = 'https://t.me/barkat_help'   # TODO: APK download address from Arseniy
 OUT = 'dist'
 TODAY = datetime.date.today().isoformat()
+VER = datetime.datetime.now().strftime('%Y%m%d%H%M')  # cache-buster for css/js
 e = html.escape
 
 TG = 'M21.5 4.2 2.9 11.4c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.4Z'
@@ -142,6 +143,8 @@ SWITCH = {'/': {'en': '/', 'ru': '/ru/russia-to-india', 'hi': '/hi/uae-to-india'
           '/aed-to-inr': {'en': '/aed-to-inr', 'hi': '/hi/uae-to-india', 'ml': '/ml/uae-to-india', 'ur': '/ur/uae-to-india'}}
 for g in (GROUP_RU, GROUP_AE):
     for p in g.values(): SWITCH[p] = g
+SWITCH['/#ru'] = {'en': '/', 'ru': '/ru/russia-to-india', 'hi': '/hi/russia-to-india', 'ml': '/ml/russia-to-india', 'ur': '/ur/russia-to-india'}
+SWITCH['/'] = {'en': '/', 'hi': '/hi/uae-to-india', 'ml': '/ml/uae-to-india', 'ur': '/ur/uae-to-india'}
 
 # ---------------- html parts ----------------
 def head(L, title, desc, path, alts=None, noindex=False, og='og-default.png', ld=None):
@@ -151,7 +154,7 @@ def head(L, title, desc, path, alts=None, noindex=False, og='og-default.png', ld
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{path}">{alt}
 {'<meta name="robots" content="noindex">' if noindex else ''}<meta name="theme-color" content="#0B2A22"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Barkat"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/assets/{og}"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/assets/fonts/inter-latin-800.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css?v={TODAY}">{ldj}</head><body>'''
+<link rel="preload" href="/assets/fonts/inter-latin-800.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css?v={VER}">{ldj}</head><body>'''
 
 def nav(L, country=None, path='/'):
     lg = L['lang']; seg = ''
@@ -202,23 +205,21 @@ def final_and_foot(L):
 <div class="sticky"><div class="in"><a class="btn btn-g" style="flex:1 1 60%" href="{BOT}">{L['sticky'][0]}</a><a class="btn btn-o" style="flex:1 1 40%" href="{MGR}">{CHAT}{L['sticky'][1]}</a></div></div>
 <footer><div class="wrap"><div style="max-width:420px"><b>Barkat</b><p style="margin:6px 0 0">{L['foot']}</p></div>
 <div class="row" style="gap:16px;align-items:flex-start"><a href="/russia-to-india">Russia → India</a><a href="/uae-to-india">UAE → India</a><a href="/rub-to-inr">RUB to INR</a><a href="/aed-to-inr">AED to INR</a><a href="/ru/russia-to-india" lang="ru">Русский</a><a href="/hi/russia-to-india" lang="hi">हिन्दी</a><a href="/ml/uae-to-india" lang="ml">മലയാളം</a><a href="/ur/uae-to-india" lang="ur">اردو</a><a href="{MGR}">{L['support']}</a><a href="/terms">{L['terms']}</a><a href="/privacy">{L['privacy']}</a><span>© 2026 Barkat</span></div></div></footer>
-<script src="/assets/app.js?v={TODAY}" defer></script></body></html>'''
+<script src="/assets/app.js?v={VER}" defer></script></body></html>'''
 
-def hero(L, D, c, crumbs=''):
-    return f'''<header class="hero"><div class="mandala" aria-hidden="true">{MANDALA}</div><div class="wrap">{nav(L, c, D['path'])}{crumbs}
+def hero(L, D, c, crumbs='', navpath=None):
+    return f'''<header class="hero"><div class="mandala" aria-hidden="true">{MANDALA}</div><div class="wrap">{nav(L, c, navpath or D['path'])}{crumbs}
 <div class="hero-grid"><div class="hero-text"><div class="badge">{D['badge']}</div><h1>{e(D['h1'][0])}<em>{e(D['h1'][1])}</em></h1><p class="lead">{D['lead']}</p>
 <p class="hi dev" lang="hi">{L['hi_line']}</p>{btns(L)}</div>{calc(L, c, D['cur'], D['amt'], D['quick'], D['line'])}</div></div></header>'''
 
-def country_page(c, lg):
+def country_main(c, lg, navpath=None):
     D = COUNTRY[(c, lg)]; L = LANGS[lg]
-    g = GROUP_RU if c == 'ru' else GROUP_AE
-    alts = [(k, p) for k, p in g.items()] + [('x-default', g['en'])]
     trust = ''.join(f'<div class="it"><span class="ico">{icon(P[k])}</span><span><b>{a}</b><small>{b}</small></span></div>' for k, a, b in D['trust'])
     steps = ''.join(f'<div class="card"><div class="step num">{i+1}</div><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(D['steps']))
     top = ''.join(f'<div class="card{" dark" if i==1 else ""}"><div class="tag num">{e(t)}</div><h3 style="margin-top:8px">{a}</h3><p>{b}</p></div>' for i, (t, a, b) in enumerate(D['topup']))
     rows = ''.join(f'<div class="num"><span>{v:,} {"₽" if c=="ru" else "AED"}</span><b data-row="{v}" data-c="{c}"></b></div>' for v in D['rows'])
     hi = D['hi']
-    page = head(L, D['title'], D['desc'], D['path'], alts, ld=[ORG, faq_ld(D['faq'])], og=(f'og-{c}-{lg}.png' if os.path.exists(f'src/img/og-{c}-{lg}.png') else f'og-{c}-en.png')) + hero(L, D, c) + f'''
+    return hero(L, D, c, navpath=navpath) + f'''
 <div class="wrap trust"><div class="in">{trust}</div></div>
 <section class="wrap" id="how"><div class="eyebrow">{L['how']}</div><h2>{D['how_h']}</h2><div class="grid">{steps}</div>{btns(L, True)}</section>
 <section class="wrap"><div class="eyebrow">{L['topup']}</div><h2>{D['topup_h']}</h2><div class="grid">{top}</div></section>
@@ -226,7 +227,13 @@ def country_page(c, lg):
 <div><div class="tbl">{rows}</div><p class="note">{L['approx']}</p></div></div></section>
 <section class="wrap"><div class="sand"><div><h2 style="margin:0;font-size:clamp(24px,5.5vw,32px)">{hi[0]}</h2><p>{hi[1]}</p></div><a class="btn btn-d" href="{hi[3]}">{hi[2]}</a></div></section>
 {common_tail(L)}
-<section class="wrap faq"><h2>{L['questions']}</h2>{faq_html(D['faq'])}</section>{final_and_foot(L)}'''
+<section class="wrap faq"><h2>{L['questions']}</h2>{faq_html(D['faq'])}</section>'''
+
+def country_page(c, lg):
+    D = COUNTRY[(c, lg)]; L = LANGS[lg]
+    g = GROUP_RU if c == 'ru' else GROUP_AE
+    alts = [(k, p) for k, p in g.items()] + [('x-default', g['en'])]
+    page = head(L, D['title'], D['desc'], D['path'], alts, ld=[ORG, faq_ld(D['faq'])], og=(f'og-{c}-{lg}.png' if os.path.exists(f'src/img/og-{c}-{lg}.png') else f'og-{c}-en.png')) + country_main(c, lg) + final_and_foot(L)
     return D['path'], page
 
 def rate_page(path, D):
@@ -243,15 +250,11 @@ def rate_page(path, D):
     return path, page
 
 def home_page():
+    # Same full landing as the country pages. Both countries are in the page; the Russia / UAE switch swaps them in place.
     L = EN
-    cards = f'''<div class="grid"><a class="card dark" href="/russia-to-india" style="text-decoration:none"><div class="tag">RUSSIA → INDIA</div><h3 style="font-size:24px;color:var(--cream)">Central Bank of Russia rate, no fee</h3><p>A manager collects cash in Moscow and Moscow Region, or top up with USDT. Money to UPI or any bank.</p><span class="btn btn-g" style="margin-top:16px">Send from Russia</span></a>
-<a class="card dark" href="/uae-to-india" style="text-decoration:none"><div class="tag">UAE → INDIA</div><h3 style="font-size:24px;color:var(--cream)">+5% more rupees, no fee</h3><p>Cash with a manager or USDT in the app. Usually about 45 minutes to UPI or any bank.</p><span class="btn btn-g" style="margin-top:16px">Send from the UAE</span></a></div>'''
-    faq = [('Which countries can I send money from?', 'From Russia (Moscow and Moscow Region) and from the UAE, to any bank account or UPI ID in India.'), ('Is there a transfer fee?', 'No. Barkat charges no transfer fee. In Russia you get the Central Bank of Russia rate, in the UAE 5% more than the market rate.'), ('How do I start?', 'Open Barkat in Telegram, register in about 3 minutes and top up your balance with cash through a manager or with USDT.')]
-    page = head(L, 'Send money to India from Russia or UAE, no fee | Barkat', 'Send rupees to UPI or any Indian bank. Russia: Central Bank rate, cash pickup in Moscow. UAE: +5% to your transfer, no fee.', '/', ld=[ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "Barkat", "url": SITE}, faq_ld(faq)]) + f'''
-<header class="hero"><div class="mandala" aria-hidden="true">{MANDALA}</div><div class="wrap">{nav(L, None, '/')}
-<div class="hero-grid"><div class="hero-text"><div class="badge">Russia and UAE to India</div><h1>Send money home to India. <em>No transfer fee.</em></h1><p class="lead">Your family gets rupees on UPI or any Indian bank. Pay with cash through a manager or with USDT in the app.</p><p class="hi dev" lang="hi">{L['hi_line']}</p>{btns(L)}</div>{calc(L, 'ru', 'RUB', 10000, [5000, 10000, 30000, 60000], 'ru-line')}</div></div></header>
-<section class="wrap"><div class="eyebrow">Where do you work?</div><h2>Choose your country</h2>{cards}</section>{common_tail(L)}
-<section class="wrap faq"><h2>{L['questions']}</h2>{faq_html(faq)}</section>{final_and_foot(L)}'''
+    faq = COUNTRY[('ae', 'en')]['faq'] + [q for q in COUNTRY[('ru', 'en')]['faq'] if q not in COUNTRY[('ae', 'en')]['faq']]
+    page = head(L, 'Send money to India from Russia or UAE, no fee | Barkat', 'Send rupees to UPI or any Indian bank. Russia: Central Bank rate, cash pickup in Moscow. UAE: +5% to your transfer, no fee.', '/', ld=[ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "Barkat", "url": SITE}, faq_ld(faq)])
+    page += f'<div data-cv="ae">{country_main("ae", "en", "/")}</div><div data-cv="ru" hidden>{country_main("ru", "en", "/#ru")}</div>' + final_and_foot(L)
     return '/', page
 
 def legal_page(path, title):
