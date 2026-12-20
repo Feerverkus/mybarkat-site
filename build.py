@@ -131,20 +131,40 @@ RATEPAGES = {
 import lang_data
 _X, _C = lang_data.make(EN, BOT, MGR, APP_URL, APK_URL)
 COUNTRY.update(_C)
+# UAE page in Russian (text from the approved RU mockup)
+COUNTRY[('ae', 'ru')] = dict(path='/ru/uae-to-india',
+  title='Перевод денег из ОАЭ в Индию без комиссии | Barkat',
+  desc='Как перевести деньги из Дубая в Индию без комиссии и на 5% больше рупий, чем по рыночному курсу. На UPI или любой банк Индии, обычно за 45 минут.',
+  badge='Для индийцев в ОАЭ', h1=('Как перевести деньги из ОАЭ в Индию. ', 'Без комиссии.'),
+  lead='Без комиссии за перевод, и семья получает на 5% больше рупий, чем по рыночному курсу. На UPI или в любой банк Индии, обычно примерно за 45 минут.',
+  cur='AED', amt=1000, quick=[500, 1000, 2000, 5000], line='ae-line',
+  trust=[('bank', 'UPI или любой банк', 'SBI, HDFC, ICICI и другие'), ('clock', 'Около 45 минут', 'Не дольше 1,5 часа'), ('zero', '₹0 комиссия', '+5% к рыночному курсу')],
+  how_h='Перевод из ОАЭ в Индию без комиссии: 3 шага',
+  steps=[('Регистрация за 3 минуты', 'Email, Emirates ID и селфи. Прямо в Telegram.'), ('Пополните баланс', 'Наличные через менеджера или обмен дирхамов на рупии в приложении через USDT.'), ('Отправьте домой', 'Выберите UPI или банковский счёт. Семья получает на 5% больше рупий.')],
+  topup_h='Три способа пополнить баланс',
+  topup=[('AED', 'Наличные через менеджера', 'Менеджер Barkat приедет в лагерь, на склад или домой, пересчитает дирхамы при вас и подтвердит по QR.'), ('AED → USDT → ₹', 'Обмен дирхамов на рупии в приложении', 'Купите USDT за дирхамы прямо в Barkat и отправьте домой в рупиях. Без очереди в обменнике и без такси.'), ('USDT TRC-20', 'Свой USDT', 'Уже есть USDT? Пополните баланс Barkat и переводите в Индию в рупиях.')],
+  rate_h='Курс дирхама к рупии на сегодня', big='ae-big', rate_note='Рыночный курс +5% с Barkat. Без комиссии.', rows=[500, 1000, 2000, 5000],
+  rate_link=('/aed-to-inr', 'Курс AED к INR и калькулятор'),
+  hi=('Приглашайте друзей и получайте 2%', 'Получайте 2% с каждого перевода друзей, пока они пользуются Barkat. Начисляется на баланс каждые 10 дней.', 'Получить свою ссылку', BOT),
+  faq=[('Как перевести деньги из Дубая в Индию без комиссии?', 'С Barkat комиссии за перевод нет. Семья ещё и получает на 5% больше рупий, чем по рыночному курсу, на UPI или в любой банк Индии.'),
+       ('Какое приложение лучше для перевода денег из ОАЭ в Индию?', 'Выбирайте приложение без комиссии и с курсом выше рыночного. Barkat даёт +5% к рыночному курсу и работает в Telegram, в браузере и на Android.'),
+       ('Есть ли налог на перевод денег из Дубая в Индию?', 'Barkat не берёт комиссию за перевод. Налоговые правила в Индии зависят от вашей ситуации, уточните у налогового консультанта.'),
+       ('Сколько идёт перевод?', 'Обычно около 45 минут и не дольше 1,5 часа.'),
+       ('Как пополнить баланс?', 'Три способа: отдать наличные дирхамы менеджеру Barkat, купить USDT в приложении или отправить свой USDT.')])
 LANGS = {'en': EN, 'ru': RU, **_X}
 for k, nm in (('en', ('Russia', 'UAE')), ('ru', ('Россия', 'ОАЭ')), ('hi', ('रूस', 'UAE')), ('ml', ('റഷ്യ', 'UAE')), ('ur', ('روس', 'UAE'))):
     LANGS[k]['c_ru'], LANGS[k]['c_ae'] = nm
 LNAME = [('en', 'English'), ('hi', 'हिन्दी'), ('ml', 'മലയാളം'), ('ur', 'اردو'), ('ru', 'Русский')]
 GROUP_RU = {'en': '/russia-to-india', 'ru': '/ru/russia-to-india', 'hi': '/hi/russia-to-india', 'ml': '/ml/russia-to-india', 'ur': '/ur/russia-to-india'}
-GROUP_AE = {'en': '/uae-to-india', 'hi': '/hi/uae-to-india', 'ml': '/ml/uae-to-india', 'ur': '/ur/uae-to-india'}
+GROUP_AE = {'en': '/uae-to-india', 'hi': '/hi/uae-to-india', 'ml': '/ml/uae-to-india', 'ur': '/ur/uae-to-india', 'ru': '/ru/uae-to-india'}
 SWITCH = {'/': {'en': '/', 'ru': '/ru/russia-to-india', 'hi': '/hi/uae-to-india', 'ml': '/ml/uae-to-india', 'ur': '/ur/uae-to-india'},
           '/rub-to-inr': {'en': '/rub-to-inr', 'ru': '/ru/rub-to-inr', 'hi': '/hi/russia-to-india', 'ml': '/ml/russia-to-india', 'ur': '/ur/russia-to-india'},
           '/ru/rub-to-inr': {'en': '/rub-to-inr', 'ru': '/ru/rub-to-inr', 'hi': '/hi/russia-to-india', 'ml': '/ml/russia-to-india', 'ur': '/ur/russia-to-india'},
-          '/aed-to-inr': {'en': '/aed-to-inr', 'hi': '/hi/uae-to-india', 'ml': '/ml/uae-to-india', 'ur': '/ur/uae-to-india'}}
+          '/aed-to-inr': {'en': '/aed-to-inr', 'hi': '/hi/uae-to-india', 'ml': '/ml/uae-to-india', 'ur': '/ur/uae-to-india', 'ru': '/ru/uae-to-india'}}
 for g in (GROUP_RU, GROUP_AE):
     for p in g.values(): SWITCH[p] = g
 SWITCH['/#ru'] = {'en': '/', 'ru': '/ru/russia-to-india', 'hi': '/hi/russia-to-india', 'ml': '/ml/russia-to-india', 'ur': '/ur/russia-to-india'}
-SWITCH['/'] = {'en': '/', 'hi': '/hi/uae-to-india', 'ml': '/ml/uae-to-india', 'ur': '/ur/uae-to-india'}
+SWITCH['/'] = {'en': '/', 'hi': '/hi/uae-to-india', 'ml': '/ml/uae-to-india', 'ur': '/ur/uae-to-india', 'ru': '/ru/uae-to-india'}
 
 # ---------------- html parts ----------------
 def head(L, title, desc, path, alts=None, noindex=False, og='og-default.png', ld=None):
@@ -164,7 +184,7 @@ def nav(L, country=None, path='/'):
     cur = dict(LNAME)[lg]
     items = ''.join(f'<a href="{sw[k]}" hreflang="{k}" lang="{k}"{' aria-current="true"' if k==lg else ''}>{n}</a>' for k, n in LNAME if k in sw)
     ls = f'<details class="langsel"><summary aria-label="Language"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>{cur}</summary><div class="langmenu">{items}</div></details>'
-    return f'<nav class="top"><a class="brand" href="/">{LOGO}<span>Barkat</span></a><div class="navr">{seg}{ls}</div></nav>'
+    return f'<nav class="top"><a class="brand" href="/">{LOGO}<span>Barkat</span></a>{ls}{seg}</nav>'
 
 def calc(L, c, cur, amt, quick, line):
     q = ''.join(f'<button type="button" class="num" data-q="{v}">{v:,}</button>' for v in quick)
