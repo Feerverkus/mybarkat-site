@@ -127,23 +127,41 @@ RATEPAGES = {
    cta=('/uae-to-india', 'Send money from UAE to India'), faq=[('What is the AED to INR rate today?', 'The market rate is shown at the top of this page and updates automatically. With Barkat you get 5% more than the market rate.'), ('How many rupees for 1,000 dirhams?', 'Type the amount in the converter above to see how many rupees your family gets with Barkat, with no transfer fee.')]),
 }
 
+import lang_data
+_X, _C = lang_data.make(EN, BOT, MGR, APP_URL, APK_URL)
+COUNTRY.update(_C)
+LANGS = {'en': EN, 'ru': RU, **_X}
+for k, nm in (('en', ('Russia', 'UAE')), ('ru', ('Россия', 'ОАЭ')), ('hi', ('रूस', 'UAE')), ('ml', ('റഷ്യ', 'UAE')), ('ur', ('روس', 'UAE'))):
+    LANGS[k]['c_ru'], LANGS[k]['c_ae'] = nm
+LNAME = [('en', 'English'), ('ru', 'Русский'), ('hi', 'हिन्दी'), ('ml', 'മലയാളം'), ('ur', 'اردو')]
+GROUP_RU = {'en': '/russia-to-india', 'ru': '/ru/russia-to-india', 'hi': '/hi/russia-to-india', 'ml': '/ml/russia-to-india', 'ur': '/ur/russia-to-india'}
+GROUP_AE = {'en': '/uae-to-india', 'hi': '/hi/uae-to-india', 'ml': '/ml/uae-to-india', 'ur': '/ur/uae-to-india'}
+SWITCH = {'/': {'en': '/', 'ru': '/ru/russia-to-india', 'hi': '/hi/uae-to-india', 'ml': '/ml/uae-to-india', 'ur': '/ur/uae-to-india'},
+          '/rub-to-inr': {'en': '/rub-to-inr', 'ru': '/ru/rub-to-inr', 'hi': '/hi/russia-to-india', 'ml': '/ml/russia-to-india', 'ur': '/ur/russia-to-india'},
+          '/ru/rub-to-inr': {'en': '/rub-to-inr', 'ru': '/ru/rub-to-inr', 'hi': '/hi/russia-to-india', 'ml': '/ml/russia-to-india', 'ur': '/ur/russia-to-india'},
+          '/aed-to-inr': {'en': '/aed-to-inr', 'hi': '/hi/uae-to-india', 'ml': '/ml/uae-to-india', 'ur': '/ur/uae-to-india'}}
+for g in (GROUP_RU, GROUP_AE):
+    for p in g.values(): SWITCH[p] = g
+
 # ---------------- html parts ----------------
 def head(L, title, desc, path, alts=None, noindex=False, og='og-default.png', ld=None):
     alt = ''.join(f'<link rel="alternate" hreflang="{h}" href="{SITE}{p}">' for h, p in (alts or []))
     ldj = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
-    return f'''<!doctype html><html lang="{L["lang"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    return f'''<!doctype html><html lang="{L["lang"]}" dir="{L.get('dir','ltr')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{path}">{alt}
 {'<meta name="robots" content="noindex">' if noindex else ''}<meta name="theme-color" content="#0B2A22"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Barkat"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/assets/{og}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/inter-latin-800.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css?v={TODAY}">{ldj}</head><body>'''
 
-def nav(L, country=None, lang_link=None):
-    seg = ''
+def nav(L, country=None, path='/'):
+    lg = L['lang']; seg = ''
     if country:
-        ru_href = '/ru/russia-to-india' if L['lang'] == 'ru' else '/russia-to-india'
-        seg = f'''<div class="seg" role="navigation" aria-label="{'Страна' if L['lang']=='ru' else 'Country'}"><a href="{ru_href}"{' aria-current="page"' if country=='ru' else ''}>{'Россия' if L['lang']=='ru' else 'Russia'}</a><a href="/uae-to-india"{' aria-current="page"' if country=='ae' else ''}>{'ОАЭ' if L['lang']=='ru' else 'UAE'}</a></div>'''
-    ll = f'<a class="lang" href="{lang_link[1]}" hreflang="{lang_link[0]}">{lang_link[2]}</a>' if lang_link else ''
-    return f'<nav class="top"><a class="brand" href="/">{LOGO}<span>Barkat</span></a><div style="display:flex;align-items:center">{seg}{ll}</div></nav>'
+        seg = f'<div class="seg" role="navigation" aria-label="Country"><a href="{GROUP_RU.get(lg, GROUP_RU["en"])}"{' aria-current="page"' if country=='ru' else ''}>{L['c_ru']}</a><a href="{GROUP_AE.get(lg, GROUP_AE["en"])}"{' aria-current="page"' if country=='ae' else ''}>{L['c_ae']}</a></div>'
+    sw = SWITCH.get(path, {'en': '/'})
+    cur = dict(LNAME)[lg]
+    items = ''.join(f'<a href="{sw[k]}" hreflang="{k}" lang="{k}"{' aria-current="true"' if k==lg else ''}>{n}</a>' for k, n in LNAME if k in sw)
+    ls = f'<details class="langsel"><summary aria-label="Language"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>{cur}</summary><div class="langmenu">{items}</div></details>'
+    return f'<nav class="top"><a class="brand" href="/">{LOGO}<span>Barkat</span></a><div class="navr">{seg}{ls}</div></nav>'
 
 def calc(L, c, cur, amt, quick, line):
     q = ''.join(f'<button type="button" class="num" data-q="{v}">{v:,}</button>' for v in quick)
@@ -183,27 +201,24 @@ def final_and_foot(L):
 <div class="row"><a class="btn btn-g" href="{BOT}">{L['send']}</a><a class="btn btn-o" href="{MGR}">{CHAT}{L['mgr']}</a></div></div></div>
 <div class="sticky"><div class="in"><a class="btn btn-g" style="flex:1 1 60%" href="{BOT}">{L['sticky'][0]}</a><a class="btn btn-o" style="flex:1 1 40%" href="{MGR}">{CHAT}{L['sticky'][1]}</a></div></div>
 <footer><div class="wrap"><div style="max-width:420px"><b>Barkat</b><p style="margin:6px 0 0">{L['foot']}</p></div>
-<div class="row" style="gap:16px;align-items:flex-start"><a href="/russia-to-india">Russia → India</a><a href="/uae-to-india">UAE → India</a><a href="/rub-to-inr">RUB to INR</a><a href="/aed-to-inr">AED to INR</a><a href="/ru/russia-to-india">По-русски</a><a href="{MGR}">{L['support']}</a><a href="/terms">{L['terms']}</a><a href="/privacy">{L['privacy']}</a><span>© 2026 Barkat</span></div></div></footer>
+<div class="row" style="gap:16px;align-items:flex-start"><a href="/russia-to-india">Russia → India</a><a href="/uae-to-india">UAE → India</a><a href="/rub-to-inr">RUB to INR</a><a href="/aed-to-inr">AED to INR</a><a href="/ru/russia-to-india" lang="ru">Русский</a><a href="/hi/russia-to-india" lang="hi">हिन्दी</a><a href="/ml/uae-to-india" lang="ml">മലയാളം</a><a href="/ur/uae-to-india" lang="ur">اردو</a><a href="{MGR}">{L['support']}</a><a href="/terms">{L['terms']}</a><a href="/privacy">{L['privacy']}</a><span>© 2026 Barkat</span></div></div></footer>
 <script src="/assets/app.js?v={TODAY}" defer></script></body></html>'''
 
 def hero(L, D, c, crumbs=''):
-    return f'''<header class="hero"><div class="mandala" aria-hidden="true">{MANDALA}</div><div class="wrap">{nav(L, c, D.get('langlink'))}{crumbs}
+    return f'''<header class="hero"><div class="mandala" aria-hidden="true">{MANDALA}</div><div class="wrap">{nav(L, c, D['path'])}{crumbs}
 <div class="hero-grid"><div class="hero-text"><div class="badge">{D['badge']}</div><h1>{e(D['h1'][0])}<em>{e(D['h1'][1])}</em></h1><p class="lead">{D['lead']}</p>
 <p class="hi dev" lang="hi">{L['hi_line']}</p>{btns(L)}</div>{calc(L, c, D['cur'], D['amt'], D['quick'], D['line'])}</div></div></header>'''
 
 def country_page(c, lg):
-    D = COUNTRY[(c, lg)]; L = EN if lg == 'en' else RU
-    if c == 'ru':
-        D['langlink'] = ('ru', '/ru/russia-to-india', 'RU') if lg == 'en' else ('en', '/russia-to-india', 'EN')
-        alts = [('en', '/russia-to-india'), ('ru', '/ru/russia-to-india'), ('x-default', '/russia-to-india')]
-    else:
-        alts = None
+    D = COUNTRY[(c, lg)]; L = LANGS[lg]
+    g = GROUP_RU if c == 'ru' else GROUP_AE
+    alts = [(k, p) for k, p in g.items()] + [('x-default', g['en'])]
     trust = ''.join(f'<div class="it"><span class="ico">{icon(P[k])}</span><span><b>{a}</b><small>{b}</small></span></div>' for k, a, b in D['trust'])
     steps = ''.join(f'<div class="card"><div class="step num">{i+1}</div><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(D['steps']))
     top = ''.join(f'<div class="card{" dark" if i==1 else ""}"><div class="tag num">{e(t)}</div><h3 style="margin-top:8px">{a}</h3><p>{b}</p></div>' for i, (t, a, b) in enumerate(D['topup']))
     rows = ''.join(f'<div class="num"><span>{v:,} {"₽" if c=="ru" else "AED"}</span><b data-row="{v}" data-c="{c}"></b></div>' for v in D['rows'])
     hi = D['hi']
-    page = head(L, D['title'], D['desc'], D['path'], alts, ld=[ORG, faq_ld(D['faq'])], og=f'og-{c}-{lg}.png') + hero(L, D, c) + f'''
+    page = head(L, D['title'], D['desc'], D['path'], alts, ld=[ORG, faq_ld(D['faq'])], og=(f'og-{c}-{lg}.png' if os.path.exists(f'src/img/og-{c}-{lg}.png') else f'og-{c}-en.png')) + hero(L, D, c) + f'''
 <div class="wrap trust"><div class="in">{trust}</div></div>
 <section class="wrap" id="how"><div class="eyebrow">{L['how']}</div><h2>{D['how_h']}</h2><div class="grid">{steps}</div>{btns(L, True)}</section>
 <section class="wrap"><div class="eyebrow">{L['topup']}</div><h2>{D['topup_h']}</h2><div class="grid">{top}</div></section>
@@ -221,7 +236,7 @@ def rate_page(path, D):
     ll = None
     if path == '/rub-to-inr': ll = ('ru', '/ru/rub-to-inr', 'RU')
     if path == '/ru/rub-to-inr': ll = ('en', '/rub-to-inr', 'EN')
-    page = head(L, D['title'], D['desc'], path, alts, ld=[ORG, faq_ld(D['faq'])], og=f'og-{c}-{L["lang"]}.png') + f'''<header class="hero"><div class="mandala" aria-hidden="true">{MANDALA}</div><div class="wrap">{nav(L, None, ll)}
+    page = head(L, D['title'], D['desc'], path, alts, ld=[ORG, faq_ld(D['faq'])], og=f'og-{c}-{L["lang"]}.png') + f'''<header class="hero"><div class="mandala" aria-hidden="true">{MANDALA}</div><div class="wrap">{nav(L, None, path)}
 <div class="hero-grid"><div class="hero-text"><h1>{e(D['h1'])}</h1><div class="big num" data-r="{D['big']}"></div><p class="lead">{D['note']} <span data-r="date" data-c="{c}"></span></p>
 <div class="tbl" style="margin-top:20px;max-width:440px">{rows}</div><div class="row"><a class="btn btn-g" href="{D['cta'][0]}">{D['cta'][1]}</a></div></div>{calc(L, c, D['cur'], D['amt'], D['quick'], D['line'])}</div></div></header>
 <section class="wrap faq"><h2>{L['questions']}</h2>{faq_html(D['faq'])}</section>{common_tail(L)}{final_and_foot(L)}'''
@@ -233,7 +248,7 @@ def home_page():
 <a class="card dark" href="/uae-to-india" style="text-decoration:none"><div class="tag">UAE → INDIA</div><h3 style="font-size:24px;color:var(--cream)">+5% more rupees, no fee</h3><p>Cash with a manager or USDT in the app. Usually about 45 minutes to UPI or any bank.</p><span class="btn btn-g" style="margin-top:16px">Send from the UAE</span></a></div>'''
     faq = [('Which countries can I send money from?', 'From Russia (Moscow and Moscow Region) and from the UAE, to any bank account or UPI ID in India.'), ('Is there a transfer fee?', 'No. Barkat charges no transfer fee. In Russia you get the Central Bank of Russia rate, in the UAE 5% more than the market rate.'), ('How do I start?', 'Open Barkat in Telegram, register in about 3 minutes and top up your balance with cash through a manager or with USDT.')]
     page = head(L, 'Send money to India from Russia or UAE, no fee | Barkat', 'Send rupees to UPI or any Indian bank. Russia: Central Bank rate, cash pickup in Moscow. UAE: +5% to your transfer, no fee.', '/', ld=[ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "Barkat", "url": SITE}, faq_ld(faq)]) + f'''
-<header class="hero"><div class="mandala" aria-hidden="true">{MANDALA}</div><div class="wrap">{nav(L, None, ('ru', '/ru/russia-to-india', 'RU'))}
+<header class="hero"><div class="mandala" aria-hidden="true">{MANDALA}</div><div class="wrap">{nav(L, None, '/')}
 <div class="hero-grid"><div class="hero-text"><div class="badge">Russia and UAE to India</div><h1>Send money home to India. <em>No transfer fee.</em></h1><p class="lead">Your family gets rupees on UPI or any Indian bank. Pay with cash through a manager or with USDT in the app.</p><p class="hi dev" lang="hi">{L['hi_line']}</p>{btns(L)}</div>{calc(L, 'ru', 'RUB', 10000, [5000, 10000, 30000, 60000], 'ru-line')}</div></div></header>
 <section class="wrap"><div class="eyebrow">Where do you work?</div><h2>Choose your country</h2>{cards}</section>{common_tail(L)}
 <section class="wrap faq"><h2>{L['questions']}</h2>{faq_html(faq)}</section>{final_and_foot(L)}'''
@@ -241,7 +256,7 @@ def home_page():
 
 def legal_page(path, title):
     L = EN
-    page = head(L, f'{title} | Barkat', title, path, noindex=True) + f'''<header class="hero"><div class="wrap">{nav(L)}</div></header><main class="legal"><h1>{title}</h1><p>This document will be published here soon. Questions: <a href="{MGR}">@barkat_help</a>.</p></main>{final_and_foot(L)}'''
+    page = head(L, f'{title} | Barkat', title, path, noindex=True) + f'''<header class="hero"><div class="wrap">{nav(L, None, '/')}</div></header><main class="legal"><h1>{title}</h1><p>This document will be published here soon. Questions: <a href="{MGR}">@barkat_help</a>.</p></main>{final_and_foot(L)}'''
     return path, page
 
 def write(path, page):
@@ -251,7 +266,7 @@ def write(path, page):
 
 if __name__ == '__main__':
     shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + '/assets/fonts')
-    pages = [home_page(), country_page('ru', 'en'), country_page('ru', 'ru'), country_page('ae', 'en')] + [rate_page(p, d) for p, d in RATEPAGES.items()]
+    pages = [home_page()] + [country_page(c, l) for (c, l) in COUNTRY] + [rate_page(p, d) for p, d in RATEPAGES.items()]
     pages += [legal_page('/terms', 'Terms of use'), legal_page('/privacy', 'Privacy policy')]
     for p, h in pages: write(p, h)
     # 404
@@ -262,6 +277,10 @@ if __name__ == '__main__':
     for sub in ('latin', 'cyrillic'):
         for w in (400, 600, 800): shutil.copy(f'{F}inter/files/inter-{sub}-{w}-normal.woff2', f'{OUT}/assets/fonts/inter-{sub}-{w}.woff2')
     shutil.copy(F + 'noto-sans-devanagari/files/noto-sans-devanagari-devanagari-500-normal.woff2', OUT + '/assets/fonts/noto-deva-500.woff2')
+    for w in (400, 700):
+        shutil.copy(f'{F}noto-sans-devanagari/files/noto-sans-devanagari-devanagari-{w}-normal.woff2', f'{OUT}/assets/fonts/noto-deva-{w}.woff2')
+        shutil.copy(f'{F}noto-sans-malayalam/files/noto-sans-malayalam-malayalam-{w}-normal.woff2', f'{OUT}/assets/fonts/noto-mlym-{w}.woff2')
+        shutil.copy(f'{F}noto-naskh-arabic/files/noto-naskh-arabic-arabic-{w}-normal.woff2', f'{OUT}/assets/fonts/noto-naskh-{w}.woff2')
     for f in os.listdir('src/img'): shutil.copy('src/img/' + f, OUT + '/assets/' + f)
     # rates.json fallback (replaced by the GitHub Action)
     if os.path.exists('src/rates.json'): shutil.copy('src/rates.json', OUT + '/rates.json')
