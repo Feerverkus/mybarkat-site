@@ -9,7 +9,12 @@
   var aedB = function () { return R.ae.inr_per_aed_market * (1 + R.ae.barkat_markup); };
   var conv = function (c, v) { v = Math.max(0, +v || 0); return c === 'ae' ? v * aedB() : v / rubPerInr(); };
   var house = function (v) { var m = R.ae.inr_per_aed_market; return Math.max(0, v * m * 0.985 - 35 * m); };
-  var T = lang === 'ru'
+  var TT = {
+    hi: { send: function (x) { return '₹' + x + ' घर भेजें'; }, more: ' औसत एक्सचेंज से ज़्यादा', note: function (d, f) { return (f ? 'उदाहरण, रेट ' : 'रेट ') + d + '। भेजने से पहले ऐप में सही रकम दिखती है।'; } },
+    ml: { send: function (x) { return '₹' + x + ' നാട്ടിലേക്ക് അയയ്ക്കുക'; }, more: ' ശരാശരി എക്സ്ചേഞ്ചിനേക്കാൾ കൂടുതൽ', note: function (d, f) { return (f ? 'ഉദാഹരണം, നിരക്ക് ' : 'നിരക്ക് ') + d + '. അയയ്ക്കുന്നതിന് മുമ്പ് കൃത്യമായ തുക ആപ്പിൽ കാണാം.'; } },
+    ur: { send: function (x) { return '₹' + x + ' گھر بھیجیں'; }, more: ' اوسط ایکسچینج سے زیادہ', note: function (d, f) { return (f ? 'مثال، ریٹ ' : 'ریٹ ') + d + '۔ بھیجنے سے پہلے ایپ میں صحیح رقم نظر آتی ہے۔'; } }
+  };
+  var T = TT[lang] ? TT[lang] : lang === 'ru'
     ? { send: function (x) { return 'Отправить ₹' + x + ' домой'; }, more: ' больше, чем в среднем обменнике', note: function (d, f) { return (f ? 'Пример по курсу на ' : 'Курс на ') + d + '. Точная сумма показывается в приложении до отправки.'; } }
     : { send: function (x) { return 'Send ₹' + x + ' home'; }, more: ' more than an average exchange house', note: function (d, f) { return (f ? 'Example at the rate on ' : 'Rate on ') + d + '. The exact amount is shown in the app before you send.'; } };
 
