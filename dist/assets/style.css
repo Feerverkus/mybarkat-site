@@ -161,3 +161,43 @@ section>.safebox{margin-top:14px}
 }
 @media (max-width:719px){section.wrap{padding-top:76px}.fin{padding-top:76px}.trust{margin-bottom:4px}}
 .hero-text>.badge{align-self:flex-start}
+/* ===== v3 rhythm: one spacing system =====
+   between sections: 120px desktop / 96px phone
+   heading to content: 32px desktop / 24px phone
+   between cards: 20px desktop / 12px phone */
+section.wrap{padding-top:120px}
+.fin{padding-top:120px;padding-bottom:88px}
+h2{margin-top:10px}
+.grid,.pair{margin-top:32px;gap:20px}
+section>.safebox{margin-top:32px}
+.card{padding:26px}
+.panel{padding:40px;gap:40px}
+.faq details{margin-top:12px}.faq h2{margin-bottom:28px}
+#how .row{margin-top:28px!important}
+.chan{margin-top:20px}
+.hero-grid{padding-bottom:72px}
+@media (max-width:719px){
+  section.wrap{padding-top:96px}
+  .fin{padding-top:96px;padding-bottom:64px}
+  .grid,.pair{margin-top:24px;gap:12px}
+  section>.safebox{margin-top:24px}
+  .card{padding:22px}
+  .panel{padding:24px;gap:24px}
+  .geo,.safebox{padding:24px}
+  .final{padding:56px 22px}
+  .faq h2{margin-bottom:20px}
+  #how .row{margin-top:20px!important}
+  .hero-grid{padding-bottom:64px}
+  .trust .in{padding:10px 12px}
+  /* steps: number left, text right: three steps fit one screen */
+  #how .card{display:grid;grid-template-columns:44px 1fr;column-gap:16px;align-items:start}
+  #how .card .step{grid-row:span 2}
+  #how .card h3{margin:8px 0 0}
+  #how .card p{margin-top:4px}
+  /* apps: icon and title on one line */
+  #install .card{display:grid!important;grid-template-columns:44px 1fr;column-gap:14px;align-items:center!important}
+  #install .card h3{margin:0}
+  #install .card p,#install .card .btn{grid-column:1/-1}
+  #install .card p{margin-top:12px}
+}
+@media (max-width:719px){.big{font-size:clamp(28px,9vw,40px);white-space:nowrap}.geo .arch{width:120px;opacity:.28;right:-24px;bottom:-24px}.geo p{padding-right:24px}}
