@@ -222,7 +222,6 @@ def common_tail(L):
 def final_and_foot(L):
     return f'''<div class="wrap"><div class="final"><h2>{L['final'][0]}<br><span>{L['final'][1]}</span></h2><p class="dev" lang="hi" style="margin:12px 0 0;font-size:17px;color:var(--sub)">{L['final_hi']}</p>
 <div class="row"><a class="btn btn-g" href="{BOT}">{L['send']}</a><a class="btn btn-o" href="{MGR}">{CHAT}{L['mgr']}</a></div></div></div>
-<div class="sticky"><div class="in"><a class="btn btn-g" style="flex:1 1 60%" href="{BOT}">{L['sticky'][0]}</a><a class="btn btn-o" style="flex:1 1 40%" href="{MGR}">{CHAT}{L['sticky'][1]}</a></div></div>
 <footer><div class="wrap"><div style="max-width:420px"><b>Barkat</b><p style="margin:6px 0 0">{L['foot']}</p></div>
 <div class="row" style="gap:16px;align-items:flex-start"><a href="/russia-to-india">Russia → India</a><a href="/uae-to-india">UAE → India</a><a href="/rub-to-inr">RUB to INR</a><a href="/aed-to-inr">AED to INR</a><a href="/ru/russia-to-india" lang="ru">Русский</a><a href="/hi/russia-to-india" lang="hi">हिन्दी</a><a href="/ml/uae-to-india" lang="ml">മലയാളം</a><a href="/ur/uae-to-india" lang="ur">اردو</a><a href="{MGR}">{L['support']}</a><a href="/terms">{L['terms']}</a><a href="/privacy">{L['privacy']}</a><span>© 2026 Barkat</span></div></div></footer>
 <script src="/assets/app.js?v={VER}" defer></script></body></html>'''
@@ -269,12 +268,18 @@ def rate_page(path, D):
 <section class="wrap faq"><h2>{L['questions']}</h2>{faq_html(D['faq'])}</section>{common_tail(L)}{final_and_foot(L)}'''
     return path, page
 
+def uniq_ids(h, sfx):
+    # the home page holds two copies of the page; SVG gradients and anchors need their own ids in the second copy
+    for i in ('cg', 'cc', 'how', 'install'):
+        h = h.replace(f'id="{i}"', f'id="{i}-{sfx}"').replace(f'url(#{i})', f'url(#{i}-{sfx})')
+    return h
+
 def home_page():
     # Same full landing as the country pages. Both countries are in the page; the Russia / UAE switch swaps them in place.
     L = EN
     faq = COUNTRY[('ae', 'en')]['faq'] + [q for q in COUNTRY[('ru', 'en')]['faq'] if q not in COUNTRY[('ae', 'en')]['faq']]
     page = head(L, 'Send money to India from Russia or UAE, no fee | Barkat', 'Send rupees to UPI or any Indian bank. Russia: Central Bank rate, cash pickup in Moscow. UAE: +5% to your transfer, no fee.', '/', ld=[ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "Barkat", "url": SITE}, faq_ld(faq)])
-    page += f'<div data-cv="ae">{country_main("ae", "en", "/")}</div><div data-cv="ru" hidden>{country_main("ru", "en", "/#ru")}</div>' + final_and_foot(L)
+    page += f'<div data-cv="ae">{country_main("ae", "en", "/")}</div><div data-cv="ru" hidden>{uniq_ids(country_main("ru", "en", "/#ru"), "ru")}</div>' + final_and_foot(L)
     return '/', page
 
 def legal_page(path, title):
