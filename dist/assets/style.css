@@ -95,8 +95,6 @@ h3{margin:14px 0 0;font-size:19px;letter-spacing:-.01em}
 .final{background:var(--g);color:var(--cream);border-radius:28px;padding:34px 24px;text-align:center;position:relative;overflow:hidden;margin:64px 0 56px}
 .final:before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:radial-gradient(circle at 10px 5px,#F2A007 5px,transparent 5.5px) 0 0/20px 16px repeat-x,radial-gradient(circle at 10px 10px,#F2C14E 3px,transparent 3.5px) 10px 0/20px 16px repeat-x}
 .final h2 span{color:var(--gold)}.final .row{justify-content:center;margin-top:24px}
-.sticky{position:sticky;bottom:0;z-index:5;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(7,30,24,.94);border-top:1px solid rgba(242,193,78,.25)}
-.sticky .in{max-width:560px;margin:0 auto;display:flex;gap:8px}.sticky .btn{min-height:50px}
 footer{background:#071E18;color:#9FB5AA;font-size:14px}footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
 footer a{color:var(--cream)}footer b{color:var(--cream);font-size:17px}
 .crumbs{font-size:13px;color:#9FB5AA;padding-top:4px}.crumbs a{color:#9FB5AA}
