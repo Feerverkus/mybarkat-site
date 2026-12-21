@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds the static site for mybarkat.com into ./dist (plain HTML/CSS/JS)."""
 import html, json, os, shutil, datetime
+INDEXNOW_KEY = 'ad0cf35f8c7328393849ce46432aa91f'  # public by design (IndexNow ownership file), not a secret
 
 SITE = 'https://mybarkat.com'
 BOT = 'https://t.me/barkat_app_bot'   # Telegram bot; pages add ?start=<uae|russia>_<lang>
@@ -328,6 +329,7 @@ if __name__ == '__main__':
         shutil.copy(f'{F}noto-sans-malayalam/files/noto-sans-malayalam-malayalam-{w}-normal.woff2', f'{OUT}/assets/fonts/noto-mlym-{w}.woff2')
         shutil.copy(f'{F}noto-naskh-arabic/files/noto-naskh-arabic-arabic-{w}-normal.woff2', f'{OUT}/assets/fonts/noto-naskh-{w}.woff2')
     for f in os.listdir('src/img'): shutil.copy('src/img/' + f, OUT + '/assets/' + f)
+    open(f'{OUT}/{INDEXNOW_KEY}.txt', 'w').write(INDEXNOW_KEY)  # IndexNow: lets Bing and Yandex index new pages without an account
     # rates.json fallback (replaced by the GitHub Action)
     if os.path.exists('src/rates.json'): shutil.copy('src/rates.json', OUT + '/rates.json')
     # sitemap, robots, manifest, CNAME
