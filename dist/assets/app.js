@@ -50,7 +50,7 @@
   // Home page: both countries are in the page, the Russia / UAE switch swaps them in place.
   var views = document.querySelectorAll('[data-cv]');
   if (views.length) {
-    var show = function (c) { views.forEach(function (v) { v.hidden = v.dataset.cv !== c; }); };
+    var show = function (c) { views.forEach(function (v) { v.hidden = v.dataset.cv !== c; }); document.querySelectorAll('[data-shared-bot]').forEach(function (a) { a.href = a.href.replace(/start=(uae|russia)_/, 'start=' + (c === 'ru' ? 'russia' : 'uae') + '_'); }); };
     var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (x) {}
     var ruTz = /^(Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Kirov|Astrakhan|Saratov|Ulyanovsk|Simferopol)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/;
     var start = location.hash === '#ru' ? 'ru' : location.hash === '#uae' ? 'ae' : ruTz.test(tz) ? 'ru' : 'ae';
