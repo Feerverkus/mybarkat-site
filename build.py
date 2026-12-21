@@ -60,7 +60,7 @@ COUNTRY = {
  ('ru', 'en'): dict(
    path='/russia-to-india', title='Send money from Russia to India, no fee | Barkat',
    desc='Send rubles to India at the Central Bank of Russia rate with no transfer fee. A manager collects cash in Moscow. Money to UPI or any Indian bank.',
-   badge='All of Russia · cash pickup in Moscow', h1=('Send money from Russia to India. ', 'No transfer fee.'),
+   badge='From any city in Russia', h1=('Send money from Russia to India. ', 'No transfer fee.'),
    lead='Pay in rubles at the Central Bank of Russia rate. Your family gets rupees on UPI or any Indian bank.',
    cur='RUB', amt=10000, quick=[5000, 10000, 30000, 60000], line='ru-line',
    trust=[('bank', 'UPI or any bank', 'SBI, HDFC, ICICI and others'), ('user', 'Manager comes to you', 'Moscow and Moscow Region'), ('zero', '₹0 transfer fee', 'Central Bank of Russia rate')],
@@ -79,7 +79,7 @@ COUNTRY = {
  ('ru', 'ru'): dict(
    path='/ru/russia-to-india', title='Перевод денег в Индию из России без комиссии | Barkat',
    desc='Как перевести деньги в Индию из России частному лицу: по курсу ЦБ, без комиссии, на UPI или любой банк. Менеджер приедет за наличными.',
-   badge='По всей России · наличные в Москве и области', h1=('Как перевести деньги в Индию из России. ', 'Без комиссии.'),
+   badge='Из любого города России', h1=('Как перевести деньги в Индию из России. ', 'Без комиссии.'),
    lead='Платите рублями по курсу ЦБ РФ. Семья получает рупии на UPI или в любой банк Индии.',
    cur='RUB', amt=10000, quick=[5000, 10000, 30000, 60000], line='ru-line',
    trust=[('bank', 'UPI или любой банк', 'SBI, HDFC, ICICI и другие'), ('user', 'Менеджер приедет к вам', 'Москва и Московская область'), ('zero', '₹0 комиссия', 'Курс ЦБ РФ')],
@@ -197,7 +197,7 @@ def calc(L, c, cur, amt, quick, line):
 
 def btns(L, light=False):
     if light:
-        return f'<div class="row" style="margin-top:18px"><a class="btn btn-d" href="{MGR}">{L["call"]}</a><a class="btn btn-l" href="{MGR}">{CHAT}{L["mgr"]}</a></div>'
+        return f'<div class="row" style="margin-top:18px"><a class="btn btn-d" href="{MGR}">{CHAT}{L["mgr"]}</a></div>'
     return f'<div class="row"><a class="btn btn-g" href="{BOT}">{TGI}{L["send"]}</a><a class="btn btn-o" href="{MGR}">{CHAT}{L["mgr"]}</a></div>'
 
 def faq_html(items):
@@ -288,12 +288,16 @@ def uniq_ids(h, sfx):
         h = h.replace(f'id="{i}"', f'id="{i}-{sfx}"').replace(f'url(#{i})', f'url(#{i}-{sfx})')
     return h
 
+def one_h1(h):
+    # the hidden Russia view on the home page: its headline is styled like H1 but is not a second H1 for search engines
+    return h.replace('<h1', '<p role="heading" aria-level="2" class="h1"', 1).replace('</h1>', '</p>', 1)
+
 def home_page():
     # Same full landing as the country pages. Both countries are in the page; the Russia / UAE switch swaps them in place.
     L = EN
     faq = COUNTRY[('ae', 'en')]['faq'] + [q for q in COUNTRY[('ru', 'en')]['faq'] if q not in COUNTRY[('ae', 'en')]['faq']]
     page = head(L, 'Send money to India from Russia or UAE, no fee | Barkat', 'Send rupees to UPI or any Indian bank. Russia: Central Bank rate, cash pickup in Moscow. UAE: +5% to your transfer, no fee.', '/', ld=[ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "Barkat", "url": SITE}, faq_ld(faq)])
-    page += f'<div data-cv="ae">{country_main("ae", "en", "/")}</div><div data-cv="ru" hidden>{uniq_ids(country_main("ru", "en", "/#ru"), "ru")}</div>' + final_and_foot(L)
+    page += f'<div data-cv="ae">{country_main("ae", "en", "/")}</div><div data-cv="ru" hidden>{one_h1(uniq_ids(country_main("ru", "en", "/#ru"), "ru"))}</div>' + deep(final_and_foot(L), "ae", "en").replace('href="' + BOT, 'data-shared-bot href="' + BOT)
     return '/', page
 
 def legal_page(path, title):
