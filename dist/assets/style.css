@@ -102,8 +102,8 @@ h3{margin:14px 0 0;font-size:19px;letter-spacing:-.01em}
 .final .mandala-f svg{width:100%;height:100%}
 .final>*:not(.mandala-f){position:relative}
 .final h2 span{color:var(--gold)}.final .row{justify-content:center;margin-top:24px}
-footer{background:#071E18;color:#9FB5AA;font-size:14px}footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
-footer a{color:var(--cream)}footer b{color:var(--cream);font-size:17px}
+footer{background:#071E18;color:#9FB5AA;font-size:15px}footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+footer a{color:var(--cream)}.foot-links{gap:0 22px;align-items:center}.foot-links a,.foot-links span{display:inline-flex;align-items:center;min-height:44px}footer b{color:var(--cream);font-size:17px}
 .crumbs{font-size:13px;color:#9FB5AA;padding-top:4px}.crumbs a{color:#9FB5AA}
 .coin .sh{animation:sh 4s ease-in-out infinite}@keyframes sh{0%,70%{transform:translateX(-60px)}100%{transform:translateX(60px)}}
 @media (prefers-reduced-motion:reduce){.coin .sh{animation:none}html{scroll-behavior:auto}}
