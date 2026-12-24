@@ -322,8 +322,16 @@ html[lang=hi] .big,html[lang=ml] .big,html[lang=ur] .big,html[lang=hi] .rbig,htm
   .legal h1{font-size:32px}
   /* phone: the first screen is the offer and the two buttons, the transfer ticket comes after a scroll (Roman, 24.12) */
   .hgrid{display:flex;flex-direction:column}
-  .hl{display:flex;flex-direction:column;min-height:calc(100vh - 152px);min-height:calc(100svh - 152px)}
-  .hero .cta{margin-top:auto;padding-top:24px}
+  /* the first screen ends at the physical bottom of the phone, so the ticket never shows through the browser bar; the padding is the strip that bar can cover */
+  .hl{display:flex;flex-direction:column;min-height:calc(100vh - 128px);min-height:calc(100lvh - 128px);padding-bottom:20px;padding-bottom:max(20px,calc(100lvh - 100svh))}
+  .hero h1,.hero .h1{font-size:clamp(30px,5.3svh,38px)}
+  .sub{font-size:clamp(16.5px,2.7svh,18.5px)}
+  .hero .cta{margin-top:0;padding-top:clamp(10px,2.4svh,18px);gap:10px}
+  .hero .cta .b1,.hero .cta .b2{min-height:clamp(50px,7.8svh,56px)}
+  /* the route with the flying coin grows into the free space between the text and the buttons (up to 104px) and disappears when there is none */
+  .route{display:block;order:4;flex:1 1 0;min-height:0;max-height:104px;width:100%;max-width:none;margin:auto 0;animation:none;container-type:size}
+  .route svg{height:100%;width:auto;max-width:100%;margin:0 auto}
+  @container (max-height:64px){.route svg{display:none}}
   .hr{margin-top:44px}
   .hero{padding-bottom:104px}
   .rate .rbig{font-size:38px}
