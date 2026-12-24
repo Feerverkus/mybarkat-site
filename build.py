@@ -179,8 +179,8 @@ N = {
    less='{v} less', most='the most rupees', cmp_note='Typical exchange house: market rate minus 0.5% and a fee of 20 AED per transfer. Market rate on {d}: 1 AED = ₹{m}.',
    ru_h='What a transfer from Russia costs', ru1='Transfer fee. Nothing is taken from the amount you send.', ru2='The Central Bank of Russia rate of the day, with no markup.', ru3='From {a}. You see the exact rupees before you send.',
    p_dxb='Dubai and Sharjah', p_uae='Anywhere in the UAE', p_soon='Coming soon', p_ru='Any city in Russia', p_msk='Moscow and Moscow Region',
-   card=('Card in the app', 'Top up with your UAE bank card right in Barkat. No exchange house queue, no taxi.'),
-   ae_s2='Hand dirhams to a Barkat manager, or send your own USDT.', ae_top='Hand cash in dirhams to a Barkat manager, or send your own USDT. Card top-up in the app is coming soon.',
+   card=('Bank transfer', 'Send dirhams from your own UAE bank account, straight from your bank app. No exchange house queue, no taxi.'),
+   ae_s2='Hand dirhams to a Barkat manager, or send your own USDT.', ae_top='Hand cash in dirhams to a Barkat manager, or send your own USDT. Bank transfer from your own UAE account is coming soon.',
    safe_lead='If someone asks for any of this in the name of Barkat, it is not us. Stop and write to support.', faq_h='Before you send'),
  'ru': dict(home='Дом', work='Страна работы', stk_ae='к рынку', stk_ru='комиссия', recv='{v} получено', toast2='Мама · UPI · только что',
    more='на {v} больше, чем по рыночному курсу', why='Почему Barkat', cmp_h='С {a} семья получит',
@@ -188,8 +188,8 @@ N = {
    less='на {v} меньше', most='больше всего рупий', cmp_note='Обычный обменник: рыночный курс минус 0,5% и комиссия 20 AED за перевод. Рыночный курс на {d}: 1 AED = ₹{m}.',
    ru_h='Сколько стоит перевод из России', ru1='Комиссия за перевод. С суммы ничего не удерживается.', ru2='Курс Банка России на день перевода, без наценки.', ru3='С {a}. Точную сумму в рупиях видно до отправки.',
    p_dxb='Дубай и Шарджа', p_uae='Вся территория ОАЭ', p_soon='Скоро', p_ru='Любой город России', p_msk='Москва и Московская область',
-   card=('Картой в приложении', 'Пополняйте баланс картой банка ОАЭ прямо в Barkat. Без очереди в обменнике и без такси.'),
-   ae_s2='Отдайте дирхамы менеджеру Barkat или отправьте свой USDT.', ae_top='Отдайте наличные дирхамы менеджеру Barkat или отправьте свой USDT. Пополнение картой в приложении скоро появится.',
+   card=('Переводом со счёта', 'Переводите дирхамы со своего счёта в банке ОАЭ, прямо из приложения банка. Без очереди в обменнике и без такси.'),
+   ae_s2='Отдайте дирхамы менеджеру Barkat или отправьте свой USDT.', ae_top='Отдайте наличные дирхамы менеджеру Barkat или отправьте свой USDT. Перевод со своего счёта в банке ОАЭ скоро появится.',
    safe_lead='Если кто-то просит это от имени Barkat, это не мы. Остановитесь и напишите в поддержку.', faq_h='Перед переводом'),
  'hi': dict(home='घर', work='', stk_ae='मार्केट से ज़्यादा', stk_ru='फीस', recv='{v} मिल गए', toast2='माँ · UPI · अभी-अभी',
    more='मार्केट रेट से {v} ज़्यादा', why='Barkat क्यों', cmp_h='{a} भेजने पर परिवार को मिलते हैं',
@@ -197,8 +197,8 @@ N = {
    less='{v} कम', most='सबसे ज़्यादा रुपये', cmp_note='आम एक्सचेंज हाउस: मार्केट रेट से 0.5% कम और हर ट्रांसफर पर 20 AED फीस। {d} का मार्केट रेट: 1 AED = ₹{m}।',
    ru_h='रूस से ट्रांसफर का खर्च', ru1='ट्रांसफर फीस। भेजी गई रकम से कुछ नहीं कटता।', ru2='उस दिन का रूस के सेंट्रल बैंक का रेट, बिना किसी मार्कअप के।', ru3='{a} भेजने पर। भेजने से पहले रुपये की सही रकम दिखती है।',
    p_dxb='दुबई और शारजाह', p_uae='UAE में कहीं भी', p_soon='जल्द आ रहा है', p_ru='रूस का कोई भी शहर', p_msk='मॉस्को और मॉस्को क्षेत्र',
-   card=('ऐप में कार्ड से', 'Barkat में ही अपने UAE बैंक कार्ड से टॉप-अप करें। न एक्सचेंज की लाइन, न टैक्सी।'),
-   ae_s2='Barkat मैनेजर को दिरहम दें, या अपना USDT भेजें।', ae_top='Barkat मैनेजर को AED कैश दें, या अपना USDT भेजें। ऐप में कार्ड से टॉप-अप जल्द आ रहा है।',
+   card=('बैंक खाते से ट्रांसफर', 'अपने UAE बैंक खाते से, सीधे अपने बैंक ऐप से दिरहम भेजें। न एक्सचेंज की लाइन, न टैक्सी।'),
+   ae_s2='Barkat मैनेजर को दिरहम दें, या अपना USDT भेजें।', ae_top='Barkat मैनेजर को AED कैश दें, या अपना USDT भेजें। अपने UAE बैंक खाते से ट्रांसफर जल्द आ रहा है।',
    safe_lead='अगर कोई Barkat के नाम पर इनमें से कुछ माँगे, तो वह हम नहीं हैं। रुकें और सपोर्ट को लिखें।', faq_h='भेजने से पहले'),
  'ml': dict(home='വീട്', work='', stk_ae='കൂടുതൽ', stk_ru='ഫീസ്', recv='{v} ലഭിച്ചു', toast2='അമ്മ · UPI · ഇപ്പോൾ',
    more='മാർക്കറ്റ് നിരക്കിനേക്കാൾ {v} കൂടുതൽ', why='എന്തുകൊണ്ട് Barkat', cmp_h='{a} അയച്ചാൽ കുടുംബത്തിന് ലഭിക്കുന്നത്',
@@ -206,8 +206,8 @@ N = {
    less='{v} കുറവ്', most='ഏറ്റവും കൂടുതൽ രൂപ', cmp_note='സാധാരണ എക്സ്ചേഞ്ച് ഹൗസ്: മാർക്കറ്റ് നിരക്കിൽ നിന്ന് 0.5% കുറവും ഓരോ ട്രാൻസ്ഫറിനും 20 AED ഫീസും. {d}-ലെ മാർക്കറ്റ് നിരക്ക്: 1 AED = ₹{m}.',
    ru_h='റഷ്യയിൽ നിന്നുള്ള ട്രാൻസ്ഫറിന്റെ ചെലവ്', ru1='ട്രാൻസ്ഫർ ഫീസ്. അയയ്ക്കുന്ന തുകയിൽ നിന്ന് ഒന്നും കുറയ്ക്കില്ല.', ru2='അന്നത്തെ റഷ്യൻ സെൻട്രൽ ബാങ്ക് നിരക്ക്, മാർക്കപ്പ് ഇല്ലാതെ.', ru3='{a} അയച്ചാൽ. അയയ്ക്കുന്നതിന് മുമ്പ് കൃത്യമായ രൂപ കാണാം.',
    p_dxb='ദുബായ്, ഷാർജ', p_uae='UAE-യിൽ എവിടെയും', p_soon='ഉടൻ വരുന്നു', p_ru='റഷ്യയിലെ ഏത് നഗരവും', p_msk='മോസ്കോയും മോസ്കോ മേഖലയും',
-   card=('ആപ്പിൽ കാർഡ് വഴി', 'Barkat-ൽ തന്നെ നിങ്ങളുടെ UAE ബാങ്ക് കാർഡ് കൊണ്ട് ടോപ്പ്-അപ്പ് ചെയ്യുക. എക്സ്ചേഞ്ചിൽ ക്യൂ ഇല്ല, ടാക്സി വേണ്ട.'),
-   ae_s2='Barkat മാനേജർക്ക് ദിർഹം നൽകുക, അല്ലെങ്കിൽ സ്വന്തം USDT അയയ്ക്കുക.', ae_top='Barkat മാനേജർക്ക് AED ക്യാഷ് നൽകുക, അല്ലെങ്കിൽ സ്വന്തം USDT അയയ്ക്കുക. ആപ്പിൽ കാർഡ് വഴിയുള്ള ടോപ്പ്-അപ്പ് ഉടൻ വരുന്നു.',
+   card=('ബാങ്ക് അക്കൗണ്ടിൽ നിന്ന്', 'നിങ്ങളുടെ സ്വന്തം UAE ബാങ്ക് അക്കൗണ്ടിൽ നിന്ന്, ബാങ്ക് ആപ്പ് വഴി തന്നെ ദിർഹം അയയ്ക്കുക. എക്സ്ചേഞ്ചിൽ ക്യൂ ഇല്ല, ടാക്സി വേണ്ട.'),
+   ae_s2='Barkat മാനേജർക്ക് ദിർഹം നൽകുക, അല്ലെങ്കിൽ സ്വന്തം USDT അയയ്ക്കുക.', ae_top='Barkat മാനേജർക്ക് AED ക്യാഷ് നൽകുക, അല്ലെങ്കിൽ സ്വന്തം USDT അയയ്ക്കുക. സ്വന്തം UAE ബാങ്ക് അക്കൗണ്ടിൽ നിന്നുള്ള ട്രാൻസ്ഫർ ഉടൻ വരുന്നു.',
    safe_lead='Barkat-ന്റെ പേരിൽ ആരെങ്കിലും ഇവയിലേതെങ്കിലും ചോദിച്ചാൽ അത് ഞങ്ങളല്ല. നിർത്തി സപ്പോർട്ടിന് എഴുതുക.', faq_h='അയയ്ക്കുന്നതിന് മുമ്പ്'),
  'ur': dict(home='گھر', work='', stk_ae='مارکیٹ سے زیادہ', stk_ru='فیس', recv='{v} مل گئے', toast2='امی · UPI · ابھی',
    more='مارکیٹ ریٹ سے {v} زیادہ', why='Barkat کیوں', cmp_h='{a} بھیجنے پر گھر والوں کو ملتے ہیں',
@@ -215,11 +215,11 @@ N = {
    less='{v} کم', most='سب سے زیادہ روپے', cmp_note='عام ایکسچینج ہاؤس: مارکیٹ ریٹ سے 0.5٪ کم اور ہر ٹرانسفر پر 20 AED فیس۔ {d} کا مارکیٹ ریٹ: 1 AED = ₹{m}۔',
    ru_h='روس سے ٹرانسفر کا خرچ', ru1='ٹرانسفر فیس۔ بھیجی گئی رقم سے کچھ نہیں کٹتا۔', ru2='اس دن کا روس کے سینٹرل بینک کا ریٹ، بغیر کسی مارک اپ کے۔', ru3='{a} بھیجنے پر۔ بھیجنے سے پہلے روپے کی صحیح رقم نظر آتی ہے۔',
    p_dxb='دبئی اور شارجہ', p_uae='UAE میں کہیں بھی', p_soon='جلد آ رہا ہے', p_ru='روس کا کوئی بھی شہر', p_msk='ماسکو اور ماسکو ریجن',
-   card=('ایپ میں کارڈ سے', 'Barkat میں ہی اپنے UAE بینک کارڈ سے ٹاپ اپ کریں۔ نہ ایکسچینج کی لائن، نہ ٹیکسی۔'),
-   ae_s2='Barkat مینیجر کو درہم دیں، یا اپنا USDT بھیجیں۔', ae_top='Barkat مینیجر کو AED کیش دیں، یا اپنا USDT بھیجیں۔ ایپ میں کارڈ سے ٹاپ اپ جلد آ رہا ہے۔',
+   card=('بینک اکاؤنٹ سے ٹرانسفر', 'اپنے UAE بینک اکاؤنٹ سے، سیدھا اپنی بینک ایپ سے درہم بھیجیں۔ نہ ایکسچینج کی لائن، نہ ٹیکسی۔'),
+   ae_s2='Barkat مینیجر کو درہم دیں، یا اپنا USDT بھیجیں۔', ae_top='Barkat مینیجر کو AED کیش دیں، یا اپنا USDT بھیجیں۔ اپنے UAE بینک اکاؤنٹ سے ٹرانسفر جلد آ رہا ہے۔',
    safe_lead='اگر کوئی Barkat کے نام پر ان میں سے کچھ مانگے تو وہ ہم نہیں ہیں۔ رک جائیں اور سپورٹ کو لکھیں۔', faq_h='بھیجنے سے پہلے'),
 }
-# Product facts of 24.12.2026: in the UAE the client tops up with cash or own USDT, card in the app is "coming soon" (no USDT purchase in the app).
+# Product facts of 24.12.2026: in the UAE the client tops up with cash or own USDT; a bank transfer from the client's own UAE account (key "card") is "coming soon" until the exchange is connected.
 # Top-up items become (tag, title, text, where, state) in the order of the v2 design.
 for _lg in LANGS:
     _n = N[_lg]; _D = COUNTRY[('ae', _lg)]; _t = _D['topup']
