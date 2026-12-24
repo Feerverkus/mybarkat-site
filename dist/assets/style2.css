@@ -320,6 +320,12 @@ html[lang=hi] .big,html[lang=ml] .big,html[lang=ur] .big,html[lang=hi] .rbig,htm
 
 @media (max-width:760px){
   .legal h1{font-size:32px}
+  /* phone: the first screen is the offer and the two buttons, the transfer ticket comes after a scroll (Roman, 24.12) */
+  .hgrid{display:flex;flex-direction:column}
+  .hl{display:flex;flex-direction:column;min-height:calc(100vh - 152px);min-height:calc(100svh - 152px)}
+  .hero .cta{margin-top:auto;padding-top:24px}
+  .hr{margin-top:44px}
+  .hero{padding-bottom:104px}
   .rate .rbig{font-size:38px}
   .stk{width:80px;height:80px;top:-22px;right:-6px}.stk b{font-size:23px}.stk small{font-size:10.5px;max-width:70px}
   .tk{padding-right:72px}
