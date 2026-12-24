@@ -8,6 +8,7 @@ YANDEX_VERIFY = ('yandex_2443149483afd016.html', b'<html>\n    <head>\n        <
 SITE = 'https://mybarkat.com'
 BOT = 'https://t.me/barkat_app_bot'   # Telegram bot; pages add ?start=<uae|russia>_<lang>
 MGR = 'https://t.me/barkat_help'
+MAIL = 'hello@mybarkat.com'
 CH = 'https://t.me/barkat_app'
 APP_URL = 'https://t.me/barkat_help'   # TODO: web app (PWA) address from Arseniy
 APK_URL = 'https://t.me/barkat_help'   # TODO: APK download address from Arseniy
@@ -34,66 +35,66 @@ EN = dict(
   you_send='You send', gets='Your family gets about', rate='Rate', fee='Transfer fee', arrives='Arrives to', upi='UPI or any bank',
   how='How it works', topup='Top up', safety='Safety', app='Get the app', questions='Questions', rate_today='Rate today',
   never='What Barkat will never ask you',
-  safe=[('lock', '<b>No passwords or SMS codes.</b> Not by phone, not in chat, never.'), ('card', '<b>No transfers to personal cards.</b> Money moves only inside the app.'), ('shield', '<b>Only official contacts:</b> @barkat_app, @barkat_app_bot and @barkat_help in Telegram.')],
+  safe=[('lock', '<b>No passwords or SMS codes.</b> Not by phone, not in chat, never.'), ('card', '<b>No transfers to personal cards.</b> Money moves only inside the app.'), ('shield', '<b>Only official contacts:</b> @barkat_app, @barkat_app_bot and @barkat_help in Telegram, and hello@mybarkat.com.')],
   app_h='Barkat on your phone in one tap',
   apps=[('Telegram', 'Open the Barkat bot in Telegram: rate of the day, calculator and a transfer request in one minute.', 'Open the bot', BOT),
         ('From the browser', 'Add Barkat to your home screen. Android: tap Install. iPhone: tap Share, then Add to Home Screen.', 'Install the app', APP_URL),
         ('Android', 'Download the Barkat app for Android from our website. It is not in Google Play: get it only here.', 'Download APK', APK_URL)],
   chan=('News and the rate of the day in our Telegram channel', 'Join @barkat_app'),
   final=('Your family gets more.', 'Every transfer.'), final_hi='हर ट्रांसफर में बरकत',
-  foot='Money home to India from Russia and the UAE.', support='Telegram support', terms='Terms', privacy='Privacy',
+  foot='Money home to India from Russia and the UAE.', f_ru='Russia to India', f_ae='UAE to India', f_rub='RUB to INR rate', f_aed='AED to INR rate', support='Telegram support', terms='Terms', privacy='Privacy',
   approx='Approximate, at the rate of the day.', hi_line='घर पैसे भेजें, बिना फ़ीस',
 )
 RU = dict(EN, lang='ru', home='/ru/russia-to-india', send='Отправить деньги домой', mgr='Написать менеджеру', call='Вызвать менеджера', sticky=('Отправить', 'Менеджер'),
   you_send='Вы отправляете', gets='Семья получит примерно', rate='Курс', fee='Комиссия за перевод', arrives='Куда приходят', upi='UPI или любой банк',
   how='Как это работает', topup='Пополнение', safety='Безопасность', app='Приложение', questions='Вопросы', rate_today='Курс сегодня',
   never='Чего Barkat никогда не попросит',
-  safe=[('lock', '<b>Никаких паролей и кодов из SMS.</b> Ни по телефону, ни в чате, никогда.'), ('card', '<b>Никаких переводов на личные карты.</b> Деньги идут только внутри приложения.'), ('shield', '<b>Только официальные контакты:</b> @barkat_app, @barkat_app_bot и @barkat_help в Telegram.')],
+  safe=[('lock', '<b>Никаких паролей и кодов из SMS.</b> Ни по телефону, ни в чате, никогда.'), ('card', '<b>Никаких переводов на личные карты.</b> Деньги идут только внутри приложения.'), ('shield', '<b>Только официальные контакты:</b> @barkat_app, @barkat_app_bot и @barkat_help в Telegram и почта hello@mybarkat.com.')],
   app_h='Barkat в телефоне в одно касание',
   apps=[('Telegram', 'Откройте бота Barkat в Telegram: курс дня, калькулятор и заявка на перевод за минуту.', 'Открыть бота', BOT),
         ('С браузера', 'Добавьте Barkat на главный экран. Android: нажмите «Установить». iPhone: «Поделиться», затем «На экран Домой».', 'Установить приложение', APP_URL),
         ('Android', 'Скачайте приложение Barkat для Android с нашего сайта. Его нет в Google Play: качайте только здесь.', 'Скачать APK', APK_URL)],
   chan=('Новости и курс дня в нашем Telegram-канале', 'Подписаться на @barkat_app'),
   final=('Семья получает больше.', 'С каждым переводом.'),
-  foot='Переводы домой в Индию из России и ОАЭ.', support='Поддержка в Telegram', terms='Условия', privacy='Конфиденциальность',
+  foot='Переводы домой в Индию из России и ОАЭ.', f_ru='Из России в Индию', f_ae='Из ОАЭ в Индию', f_rub='Курс рубля к рупии', f_aed='Курс дирхама к рупии', support='Поддержка в Telegram', terms='Условия', privacy='Конфиденциальность',
   approx='Примерно, по курсу дня.',
 )
 
 COUNTRY = {
  ('ru', 'en'): dict(
    path='/russia-to-india', title='Send money from Russia to India, no fee | Barkat',
-   desc='Send rubles to India at the Central Bank of Russia rate with no transfer fee. A manager collects cash in Moscow. Money to UPI or any Indian bank.',
+   desc='Send rubles to India at the Central Bank of Russia rate with no transfer fee. Pay by QR in your bank app, in cash or with USDT. Money to UPI or any bank.',
    badge='From any city in Russia', h1=('Send money from Russia to India. ', 'No transfer fee.'),
    lead='Pay in rubles at the Central Bank of Russia rate. Your family gets rupees on UPI or any Indian bank.',
    cur='RUB', amt=10000, quick=[5000, 10000, 30000, 60000], line='ru-line',
    trust=[('bank', 'UPI or any bank', 'SBI, HDFC, ICICI and others'), ('user', 'Manager comes to you', 'Moscow and Moscow Region'), ('zero', '₹0 transfer fee', 'Central Bank of Russia rate')],
    how_h='Three steps from Russia to your family',
-   steps=[('Register in 3 minutes', 'Indian passport, Russian visa and a selfie. In the app.'), ('Top up your balance', 'Hand rubles to a manager, or exchange rubles to rupees in the app via USDT.'), ('Send home', 'Choose UPI or a bank account. Track the transfer until it arrives.')],
+   steps=[('Register in 3 minutes', 'Indian passport, Russian visa and a selfie. In the app.'), ('Top up your balance', 'Pay by QR code in your bank app, hand cash to a manager, or send your own USDT.'), ('Send home', 'Choose UPI or a bank account. Track the transfer until it arrives.')],
    topup_h='Three ways to top up your balance', topup=[('RUB', 'Cash with a manager', 'A Barkat manager comes to your home, hostel or work, counts the rubles with you and confirms by QR.'),
-     ('RUB → USDT → ₹', 'Exchange rubles to rupees in the app', 'Buy USDT with rubles right in Barkat, then send it home as rupees. No bank queue, no extra apps.'),
+     ('RUB · QR', 'QR code in your bank app', 'Barkat shows a QR code. Scan it in your Russian bank app and pay in rubles through SBP. From 10,000 ₽, from any city in Russia.'),
      ('USDT TRC-20', 'Your own USDT', 'Already have USDT? Send it to your Barkat balance and transfer to India in rupees.')],
    rate_h='RUB to INR today', big='ru-big', rate_note='Central Bank of Russia rate. No markup, no transfer fee.', rows=[5000, 10000, 30000, 60000], rate_link=('/rub-to-inr', 'RUB to INR rate and converter'),
-   hi=('Not in Moscow?', 'Send from any city in Russia: top up your balance with USDT in the app. A manager collects cash only in Moscow and Moscow Region.', 'Write to a manager', MGR),
-   faq=[('Can I send money from Russia to India?', 'Yes. You pay in rubles and your family gets rupees on UPI or any Indian bank account. A Barkat manager collects cash in Moscow and Moscow Region, or you can top up with USDT in the app.'),
+   hi=('Not in Moscow?', 'Send from any city in Russia: pay by QR code in your bank app or top up with your own USDT. A manager collects cash only in Moscow and Moscow Region.', 'Write to a manager', MGR),
+   faq=[('Can I send money from Russia to India?', 'Yes. You pay in rubles and your family gets rupees on UPI or any Indian bank account. Pay by QR code in your bank app from any city, top up with your own USDT, or hand cash to a Barkat manager in Moscow and Moscow Region.'),
         ('What are Russia to India money transfer charges?', 'There is no transfer fee. You get the Central Bank of Russia rate of the day, and you see the exact amount in rupees before you send.'),
         ('How long does a transfer take?', 'Usually about 45 minutes after your balance is topped up. You can track the transfer in the app.'),
         ('What documents do I need?', 'Your Indian passport, your Russian visa and a selfie. Registration takes about 3 minutes.'),
         ('Is it safe?', 'Every manager is checked, cash is confirmed by QR in the app, and you get a receipt for every transfer. We never ask for passwords or SMS codes.')]),
  ('ru', 'ru'): dict(
    path='/ru/russia-to-india', title='Перевод денег в Индию из России без комиссии | Barkat',
-   desc='Как перевести деньги в Индию из России частному лицу: по курсу ЦБ, без комиссии, на UPI или любой банк. Менеджер приедет за наличными.',
+   desc='Как перевести деньги в Индию из России частному лицу: по курсу ЦБ, без комиссии, на UPI или любой банк. Оплата по QR в банке, наличными или USDT.',
    badge='Из любого города России', h1=('Как перевести деньги в Индию из России. ', 'Без комиссии.'),
    lead='Платите рублями по курсу ЦБ РФ. Семья получает рупии на UPI или в любой банк Индии.',
    cur='RUB', amt=10000, quick=[5000, 10000, 30000, 60000], line='ru-line',
    trust=[('bank', 'UPI или любой банк', 'SBI, HDFC, ICICI и другие'), ('user', 'Менеджер приедет к вам', 'Москва и Московская область'), ('zero', '₹0 комиссия', 'Курс ЦБ РФ')],
    how_h='Перевод в Индию частному лицу: 3 шага',
-   steps=[('Регистрация за 3 минуты', 'Индийский паспорт, российская виза и селфи. В приложении.'), ('Пополните баланс', 'Отдайте рубли менеджеру или обменяйте рубли на рупии в приложении через USDT.'), ('Отправьте домой', 'Выберите UPI или банковский счёт. Следите за переводом до зачисления.')],
+   steps=[('Регистрация за 3 минуты', 'Индийский паспорт, российская виза и селфи. В приложении.'), ('Пополните баланс', 'Оплатите по QR-коду в приложении банка, отдайте наличные менеджеру или отправьте свои USDT.'), ('Отправьте домой', 'Выберите UPI или банковский счёт. Следите за переводом до зачисления.')],
    topup_h='Три способа пополнить баланс', topup=[('RUB', 'Наличные через менеджера', 'Менеджер Barkat приедет домой, в общежитие или на работу, пересчитает рубли при вас и подтвердит по QR.'),
-     ('RUB → USDT → ₹', 'Обмен рублей на рупии в приложении', 'Купите USDT за рубли прямо в Barkat и отправьте домой в рупиях. Без очередей в банке и лишних приложений.'),
+     ('RUB · QR', 'По QR-коду в приложении банка', 'Barkat показывает QR-код. Отсканируйте его в приложении своего банка и оплатите рублями через СБП. От 10 000 ₽, из любого города России.'),
      ('USDT TRC-20', 'Свой USDT', 'Уже есть USDT? Пополните баланс Barkat и переводите в Индию в рупиях.')],
    rate_h='Курс рубля к рупии на сегодня', big='ru-big', rate_note='Курс ЦБ РФ. Без наценки и без комиссии.', rows=[5000, 10000, 30000, 60000], rate_link=('/ru/rub-to-inr', 'Курс рубля к рупии и калькулятор'),
-   hi=('Вы не в Москве?', 'Отправляйте из любого города России: пополняйте баланс через USDT в приложении. Наличные менеджер принимает только в Москве и Московской области.', 'Написать менеджеру', MGR),
-   faq=[('Можно ли перевести деньги в Индию из России?', 'Да. Вы платите рублями, семья получает рупии на UPI или любой банковский счёт в Индии. Менеджер Barkat принимает наличные в Москве и Московской области, также можно пополнить баланс через USDT в приложении.'),
+   hi=('Вы не в Москве?', 'Отправляйте из любого города России: оплатите по QR-коду в приложении банка или пополните баланс своими USDT. Наличные менеджер принимает только в Москве и Московской области.', 'Написать менеджеру', MGR),
+   faq=[('Можно ли перевести деньги в Индию из России?', 'Да. Вы платите рублями, семья получает рупии на UPI или любой банковский счёт в Индии. Из любого города можно оплатить по QR-коду в приложении банка или пополнить баланс своими USDT. Наличные менеджер Barkat принимает в Москве и Московской области.'),
         ('Какая комиссия за перевод в Индию?', 'Комиссии за перевод нет. Курс ЦБ РФ на день перевода, точную сумму в рупиях вы видите до отправки.'),
         ('Сколько идёт перевод?', 'Обычно около 45 минут после пополнения баланса. Перевод можно отслеживать в приложении.'),
         ('Какие нужны документы?', 'Индийский паспорт, российская виза и селфи. Регистрация занимает около 3 минут.'),
@@ -108,7 +109,7 @@ COUNTRY = {
    how_h='Free money transfer to India from UAE: 3 steps',
    steps=[('Register in 3 minutes', 'Email, Emirates ID and a selfie. In the app.'), ('Top up your balance', 'Cash with a manager, or exchange dirhams to rupees in the app via USDT.'), ('Send home', 'Choose UPI or a bank account. Your family gets 5% more rupees.')],
    topup_h='Three ways to top up your balance', topup=[('AED', 'Cash with a manager', 'A Barkat manager comes to your camp, warehouse or home, counts the dirhams with you and confirms by QR.'),
-     ('AED → USDT → ₹', 'Exchange dirhams to rupees in the app', 'Buy USDT with dirhams right in Barkat, then send it home as rupees. No exchange house queue, no taxi.'),
+     ('AED · USDT · ₹', 'Exchange dirhams to rupees in the app', 'Buy USDT with dirhams right in Barkat, then send it home as rupees. No exchange house queue, no taxi.'),
      ('USDT TRC-20', 'Your own USDT', 'Already have USDT? Send it to your Barkat balance and transfer to India in rupees.')],
    rate_h='AED to INR today', big='ae-big', rate_note='Market rate +5% with Barkat. No transfer fee.', rows=[500, 1000, 2000, 5000], rate_link=('/aed-to-inr', 'AED to INR rate and converter'),
    hi=None,
@@ -145,7 +146,7 @@ COUNTRY[('ae', 'ru')] = dict(path='/ru/uae-to-india',
   how_h='Перевод из ОАЭ в Индию без комиссии: 3 шага',
   steps=[('Регистрация за 3 минуты', 'Email, Emirates ID и селфи. В приложении.'), ('Пополните баланс', 'Наличные через менеджера или обмен дирхамов на рупии в приложении через USDT.'), ('Отправьте домой', 'Выберите UPI или банковский счёт. Семья получает на 5% больше рупий.')],
   topup_h='Три способа пополнить баланс',
-  topup=[('AED', 'Наличные через менеджера', 'Менеджер Barkat приедет в лагерь, на склад или домой, пересчитает дирхамы при вас и подтвердит по QR.'), ('AED → USDT → ₹', 'Обмен дирхамов на рупии в приложении', 'Купите USDT за дирхамы прямо в Barkat и отправьте домой в рупиях. Без очереди в обменнике и без такси.'), ('USDT TRC-20', 'Свой USDT', 'Уже есть USDT? Пополните баланс Barkat и переводите в Индию в рупиях.')],
+  topup=[('AED', 'Наличные через менеджера', 'Менеджер Barkat приедет в лагерь, на склад или домой, пересчитает дирхамы при вас и подтвердит по QR.'), ('AED · USDT · ₹', 'Обмен дирхамов на рупии в приложении', 'Купите USDT за дирхамы прямо в Barkat и отправьте домой в рупиях. Без очереди в обменнике и без такси.'), ('USDT TRC-20', 'Свой USDT', 'Уже есть USDT? Пополните баланс Barkat и переводите в Индию в рупиях.')],
   rate_h='Курс дирхама к рупии на сегодня', big='ae-big', rate_note='Рыночный курс +5% с Barkat. Без комиссии.', rows=[500, 1000, 2000, 5000],
   rate_link=('/aed-to-inr', 'Курс AED к INR и калькулятор'),
   hi=None,
@@ -209,7 +210,7 @@ def faq_html(items):
 def faq_ld(items):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
 
-ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Barkat", "url": SITE, "logo": f"{SITE}/assets/icon-512.png", "sameAs": [CH], "contactPoint": [{"@type": "ContactPoint", "contactType": "customer support", "url": MGR}]}
+ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Barkat", "url": SITE, "logo": f"{SITE}/assets/icon-512.png", "sameAs": [CH], "contactPoint": [{"@type": "ContactPoint", "contactType": "customer support", "url": MGR, "email": MAIL}]}
 
 ARCH = '<svg class="arch" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#B06A00" stroke-width="2"><path d="M30 200V110Q30 40 100 20Q170 40 170 110V200"/><path d="M55 200V118Q55 62 100 46Q145 62 145 118V200"/><circle cx="100" cy="12" r="5"/></svg>'
 
@@ -235,7 +236,7 @@ def final_and_foot(L):
     return f'''<div class="wrap fin"><div class="final"><div class="mandala-f" aria-hidden="true">{MANDALA}</div><h2>{L['final'][0]}<br><span>{L['final'][1]}</span></h2><p class="dev" lang="hi" style="margin:12px 0 0;font-size:17px;color:var(--sub)">{L['final_hi']}</p>
 <div class="row"><a class="btn btn-g" href="{BOT}">{L['send']}</a><a class="btn btn-o" href="{MGR}">{CHAT}{L['mgr']}</a></div></div></div>
 <footer><div class="wrap"><div style="max-width:420px"><b>Barkat</b><p style="margin:6px 0 0">{L['foot']}</p></div>
-<div class="row" style="gap:16px;align-items:flex-start"><a href="/russia-to-india">Russia → India</a><a href="/uae-to-india">UAE → India</a><a href="/rub-to-inr">RUB to INR</a><a href="/aed-to-inr">AED to INR</a><a href="/ru/russia-to-india" lang="ru">Русский</a><a href="/hi/russia-to-india" lang="hi">हिन्दी</a><a href="/ml/uae-to-india" lang="ml">മലയാളം</a><a href="/ur/uae-to-india" lang="ur">اردو</a><a href="{MGR}">{L['support']}</a><a href="/terms">{L['terms']}</a><a href="/privacy">{L['privacy']}</a><span>© 2026 Barkat</span></div></div></footer>
+<div class="row foot-links"><a href="{GROUP_RU[L['lang']]}">{L['f_ru']}</a><a href="{GROUP_AE[L['lang']]}">{L['f_ae']}</a><a href="{'/ru/rub-to-inr' if L['lang'] == 'ru' else '/rub-to-inr'}">{L['f_rub']}</a><a href="/aed-to-inr">{L['f_aed']}</a><a href="/ru/russia-to-india" lang="ru">Русский</a><a href="/hi/russia-to-india" lang="hi">हिन्दी</a><a href="/ml/uae-to-india" lang="ml">മലയാളം</a><a href="/ur/uae-to-india" lang="ur">اردو</a><a href="{MGR}">{L['support']}</a><a href="mailto:{MAIL}" dir="ltr">{MAIL}</a><a href="/terms">{L['terms']}</a><a href="/privacy">{L['privacy']}</a><span>© 2026 Barkat</span></div></div></footer>
 <script src="/assets/app.js?v={VER}" defer></script></body></html>'''
 
 def hero(L, D, c, crumbs='', navpath=None):
@@ -305,7 +306,7 @@ def home_page():
 
 def legal_page(path, title):
     L = EN
-    page = head(L, f'{title} | Barkat', title, path, noindex=True) + f'''<header class="hero"><div class="wrap">{nav(L, None, '/')}</div></header><main class="legal"><h1>{title}</h1><p>This document will be published here soon. Questions: <a href="{MGR}">@barkat_help</a>.</p></main>{final_and_foot(L)}'''
+    page = head(L, f'{title} | Barkat', title, path, noindex=True) + f'''<header class="hero"><div class="wrap">{nav(L, None, '/')}</div></header><main class="legal"><h1>{title}</h1><p>This document will be published here soon. Questions: <a href="{MGR}">@barkat_help</a> or <a href="mailto:{MAIL}">{MAIL}</a>.</p></main>{final_and_foot(L)}'''
     return path, page
 
 def write(path, page):
