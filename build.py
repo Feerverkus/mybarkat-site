@@ -329,6 +329,33 @@ def country_main(c, lg, navpath=None):
 def deep(h, c, lg):
     return h.replace(BOT + '"', BOT + '?start=' + ('uae' if c == 'ae' else 'russia') + '_' + lg + '"')
 
+# Bank comparison: one dated measurement, made by Roman in a large Russian bank's app. Re-measure monthly and change only BANK.
+BANK = dict(inr=74200, bank_rub=70070.77, cbr=0.883818)          # 25.12.2026: INR sent, RUB charged with the 1% fee, CBR RUB per INR that day
+BK = {
+ 'en': dict(k='Compared with a bank', h='From {R} ₽ your family gets', bank=("A large bank's app", 'a rate {P}% worse than the Central Bank rate, plus a 1% fee'), our=('Barkat', 'the Central Bank rate, no fee'), less='₹{D} less',
+   note='Measured on 25 December 2026 in the app of a large Russian bank: sending ₹{B} cost {RX} ₽ with the fee. In Barkat the same ₹{B} cost {OR} ₽ that day. Rates change every day.'),
+ 'ru': dict(k='Сравнили с банком', h='С {R} ₽ семья получит', bank=('Приложение крупного банка', 'курс на {P}% хуже курса Банка России и комиссия 1%'), our=('Barkat', 'курс Банка России, без комиссии'), less='на ₹{D} меньше',
+   note='Замер 25.12.2026 в приложении крупного российского банка: перевод ₹{B} стоил {RX} ₽ вместе с комиссией. В Barkat те же ₹{B} в этот день стоили {OR} ₽. Курсы меняются каждый день.'),
+ 'hi': dict(k='बैंक से तुलना', h='{R} ₽ में परिवार को मिलता है', bank=('एक बड़े बैंक का ऐप', 'रूस के सेंट्रल बैंक के रेट से {P}% खराब रेट और 1% फ़ीस'), our=('Barkat', 'रूस के सेंट्रल बैंक का रेट, कोई फ़ीस नहीं'), less='₹{D} कम',
+   note='25 दिसंबर 2026 को रूस के एक बड़े बैंक के ऐप में जाँच: ₹{B} भेजने पर फ़ीस समेत {RX} ₽ लगे। Barkat में उसी दिन वही ₹{B} भेजने पर {OR} ₽ लगे। रेट रोज़ बदलते हैं।'),
+ 'ml': dict(k='ബാങ്കുമായി താരതമ്യം', h='{R} ₽ കൊണ്ട് കുടുംബത്തിന് ലഭിക്കുന്നത്', bank=('ഒരു വലിയ ബാങ്കിന്റെ ആപ്പ്', 'റഷ്യൻ സെൻട്രൽ ബാങ്ക് നിരക്കിനേക്കാൾ {P}% മോശം നിരക്കും 1% ഫീസും'), our=('Barkat', 'റഷ്യൻ സെൻട്രൽ ബാങ്ക് നിരക്ക്, ഫീസ് ഇല്ല'), less='₹{D} കുറവ്',
+   note='2026 ഡിസംബർ 25-ന് റഷ്യയിലെ ഒരു വലിയ ബാങ്കിന്റെ ആപ്പിൽ പരിശോധിച്ചു: ₹{B} അയയ്ക്കാൻ ഫീസ് ഉൾപ്പെടെ {RX} ₽ വേണ്ടിവന്നു. Barkat-ൽ അതേ ദിവസം അതേ ₹{B} അയയ്ക്കാൻ {OR} ₽ മതിയായിരുന്നു. നിരക്കുകൾ ദിവസവും മാറുന്നു.'),
+ 'ur': dict(k='بینک سے موازنہ', h='{R} ₽ میں خاندان کو ملتا ہے', bank=('ایک بڑے بینک کی ایپ', 'روس کے سینٹرل بینک کے ریٹ سے {P}% خراب ریٹ اور 1% فیس'), our=('Barkat', 'روس کے سینٹرل بینک کا ریٹ، کوئی فیس نہیں'), less='₹{D} کم',
+   note='25 دسمبر 2026 کو روس کے ایک بڑے بینک کی ایپ میں جانچ: ₹{B} بھیجنے پر فیس سمیت {RX} ₽ لگے۔ Barkat میں اسی دن وہی ₹{B} بھیجنے پر {OR} ₽ لگے۔ ریٹ روزانہ بدلتے ہیں۔'),
+}
+def bankcmp(L):
+    lg = L['lang']; t = BK[lg]; n = N[lg]; b = BANK
+    net = b['bank_rub'] / 1.01; our_inr = b['bank_rub'] / b['cbr']; our_rub = b['inr'] * b['cbr']
+    def num(v, d=0):
+        x = f'{v:,.{d}f}'
+        return x.replace(',', '\u00a0').replace('.', ',') if lg == 'ru' else x
+    v = dict(R=num(b['bank_rub']), RX=num(b['bank_rub'], 2), B=num(b['inr']), O=num(our_inr), D=num(our_inr - b['inr']), OR=num(our_rub), P=num((net / b['inr'] / b['cbr'] - 1) * 100, 1))
+    w = f"{b['inr'] / our_inr * 100:.1f}%"; f = lambda x: e(x.format(**v))
+    row = lambda lab, bar, val, tail: f'<div class="br"><div class="bl">{f(lab[0])}<small>{f(lab[1])}</small></div><div class="bt">{bar}</div><div class="bv">₹{val}{tail}</div></div>'
+    return f'''<section class="sec" data-bank><div class="w n"><div class="sh"><div class="kick">{f(t['k'])}</div><h2>{f(t['h'])}</h2></div>
+<div class="cmp card">{row(t['bank'], f'<div class="b1h" style="width:{w}"></div>', v['B'], f'<small class="bad">{f(t["less"])}</small>')}{row(t['our'], f'<div class="b1o" style="flex:0 0 {w}"></div><div class="b1x"></div>', v['O'], f'<small class="good">{n["most"]}</small>')}</div>
+<p class="fine cmpn">{f(t['note'])}</p></div></section>'''
+
 def why(L, D, c):
     n = N[L['lang']]
     if c == 'ae':
@@ -341,7 +368,7 @@ def why(L, D, c):
 <p class="fine cmpn" data-cmp-note data-t="{e(n['cmp_note'])}"></p></div></section>'''
     a0 = f"{D['amt']:,} ₽"
     return f'''<section class="sec" data-why="ru"><div class="w n"><div class="sh"><div class="kick">{n['why']}</div><h2>{n['ru_h']}</h2></div>
-<div class="prom"><div><b>0 ₽</b><span class="s">{n['ru1']}</span></div><div><b data-r="ru-big"></b><span class="s">{n['ru2']}</span></div><div><b data-fam></b><span class="s" data-from data-t="{e(n['ru3'])}">{e(n['ru3'].replace('{a}', a0))}</span></div></div></div></section>'''
+<div class="prom"><div><b>0 ₽</b><span class="s">{n['ru1']}</span></div><div><b data-r="ru-big"></b><span class="s">{n['ru2']}</span></div><div><b data-fam></b><span class="s" data-from data-t="{e(n['ru3'])}">{e(n['ru3'].replace('{a}', a0))}</span></div></div></div></section>''' + bankcmp(L)
 
 def _country_main(c, lg, navpath=None):
     D = COUNTRY[(c, lg)]; L = LANGS[lg]
@@ -373,7 +400,7 @@ def rate_page(path, D):
     page = head(L, D['title'], D['desc'], path, alts, ld=[ORG, faq_ld(D['faq'])], og=f'og-{c}-{L["lang"]}.png') + f'''<header class="hero"><div class="mandala" aria-hidden="true">{MANDALA}</div><div class="w">{nav(L, None, path)}
 <div class="hgrid"><div class="hl"><h1>{e(D['h1'])}</h1><div class="rbig" data-r="{D['big']}"></div><p class="sub">{D['note']} <span data-r="date" data-c="{c}"></span></p>
 <div class="rt">{rows}</div><div class="cta"><a class="b1" href="{D['cta'][0]}">{D['cta'][1]}</a></div></div>{calc(L, c, D['cur'], D['amt'], D['quick'], D['line'])}</div></div></header>
-{faq_sec(L, D['faq'])}{common_tail(L)}{final_and_foot(L)}'''
+{bankcmp(L) if c == 'ru' else ''}{faq_sec(L, D['faq'])}{common_tail(L)}{final_and_foot(L)}'''
     return path, deep(page, c, L['lang'])
 
 def uniq_ids(h, sfx):
