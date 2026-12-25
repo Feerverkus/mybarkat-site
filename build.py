@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds the static site for mybarkat.com into ./dist (plain HTML/CSS/JS)."""
-import html, json, os, shutil, datetime
+import html, json, os, shutil, datetime, sys, tempfile
+import help_page   # the step-by-step help pages and the words for the links to them
 INDEXNOW_KEY = 'ad0cf35f8c7328393849ce46432aa91f'  # public by design (IndexNow ownership file), not a secret
 # Yandex Webmaster ownership file: published byte for byte as Yandex issued it (public by design, not a secret)
 YANDEX_VERIFY = ('yandex_2443149483afd016.html', b'<html>\n    <head>\n        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n    </head>\n    <body>Verification: 2443149483afd016</body>\n</html>')
@@ -69,7 +70,7 @@ COUNTRY = {
    cur='RUB', amt=10000, quick=[5000, 10000, 30000, 60000], line='ru-line',
    trust=[('bank', 'UPI or any bank', 'SBI, HDFC, ICICI and others'), ('user', 'Manager comes to you', 'Moscow and Moscow Region'), ('zero', '₹0 transfer fee', 'Central Bank of Russia rate')],
    how_h='Three steps from Russia to your family',
-   steps=[('Register in 3 minutes', 'Indian passport, Russian visa and a selfie. In the app.'), ('Top up your balance', 'Pay by QR code in your bank app, hand cash to a manager, or send your own USDT.'), ('Send home', 'Choose UPI or a bank account. Track the transfer until it arrives.')],
+   steps=[('Register in 3 minutes', 'Indian passport and a selfie. In the app.'), ('Top up your balance', 'Pay by QR code in your bank app, hand cash to a manager, or send your own USDT.'), ('Send home', 'Choose UPI or a bank account. Track the transfer until it arrives.')],
    topup_h='Three ways to top up your balance', topup=[('RUB', 'Cash with a manager', 'A Barkat manager comes to your home, hostel or work, counts the rubles with you and confirms by QR.'),
      ('RUB · QR', 'QR code in your bank app', 'Barkat shows a QR code. Scan it in your Russian bank app and pay in rubles through SBP. From 10,000 ₽, from any city in Russia.'),
      ('USDT TRC-20', 'Your own USDT', 'Already have USDT? Send it to your Barkat balance and transfer to India in rupees.')],
@@ -78,7 +79,7 @@ COUNTRY = {
    faq=[('Can I send money from Russia to India?', 'Yes. You pay in rubles and your family gets rupees on UPI or any Indian bank account. Pay by QR code in your bank app from any city, top up with your own USDT, or hand cash to a Barkat manager in Moscow and Moscow Region.'),
         ('What are Russia to India money transfer charges?', 'There is no transfer fee. You get the Central Bank of Russia rate of the day, and you see the exact amount in rupees before you send.'),
         ('How long does a transfer take?', 'Usually about 45 minutes after your balance is topped up. You can track the transfer in the app.'),
-        ('What documents do I need?', 'Your Indian passport, your Russian visa and a selfie. Registration takes about 3 minutes.'),
+        ('What documents do I need?', 'Your Indian passport and a selfie. Registration takes about 3 minutes.'),
         ('Is it safe?', 'Every manager is checked, cash is confirmed by QR in the app, and you get a receipt for every transfer. We never ask for passwords or SMS codes.')]),
  ('ru', 'ru'): dict(
    path='/ru/russia-to-india', title='Перевод денег в Индию из России без комиссии | Barkat',
@@ -88,7 +89,7 @@ COUNTRY = {
    cur='RUB', amt=10000, quick=[5000, 10000, 30000, 60000], line='ru-line',
    trust=[('bank', 'UPI или любой банк', 'SBI, HDFC, ICICI и другие'), ('user', 'Менеджер приедет к вам', 'Москва и Московская область'), ('zero', '₹0 комиссия', 'Курс ЦБ РФ')],
    how_h='Перевод в Индию частному лицу: 3 шага',
-   steps=[('Регистрация за 3 минуты', 'Индийский паспорт, российская виза и селфи. В приложении.'), ('Пополните баланс', 'Оплатите по QR-коду в приложении банка, отдайте наличные менеджеру или отправьте свои USDT.'), ('Отправьте домой', 'Выберите UPI или банковский счёт. Следите за переводом до зачисления.')],
+   steps=[('Регистрация за 3 минуты', 'Индийский паспорт и селфи. В приложении.'), ('Пополните баланс', 'Оплатите по QR-коду в приложении банка, отдайте наличные менеджеру или отправьте свои USDT.'), ('Отправьте домой', 'Выберите UPI или банковский счёт. Следите за переводом до зачисления.')],
    topup_h='Три способа пополнить баланс', topup=[('RUB', 'Наличные через менеджера', 'Менеджер Barkat приедет домой, в общежитие или на работу, пересчитает рубли при вас и подтвердит по QR.'),
      ('RUB · QR', 'По QR-коду в приложении банка', 'Barkat показывает QR-код. Отсканируйте его в приложении своего банка и оплатите рублями через СБП. От 10 000 ₽, из любого города России.'),
      ('USDT TRC-20', 'Свой USDT', 'Уже есть USDT? Пополните баланс Barkat и переводите в Индию в рупиях.')],
@@ -97,7 +98,7 @@ COUNTRY = {
    faq=[('Можно ли перевести деньги в Индию из России?', 'Да. Вы платите рублями, семья получает рупии на UPI или любой банковский счёт в Индии. Из любого города можно оплатить по QR-коду в приложении банка или пополнить баланс своими USDT. Наличные менеджер Barkat принимает в Москве и Московской области.'),
         ('Какая комиссия за перевод в Индию?', 'Комиссии за перевод нет. Курс ЦБ РФ на день перевода, точную сумму в рупиях вы видите до отправки.'),
         ('Сколько идёт перевод?', 'Обычно около 45 минут после пополнения баланса. Перевод можно отслеживать в приложении.'),
-        ('Какие нужны документы?', 'Индийский паспорт, российская виза и селфи. Регистрация занимает около 3 минут.'),
+        ('Какие нужны документы?', 'Индийский паспорт и селфи. Регистрация занимает около 3 минут.'),
         ('Можно ли перевести деньги на карту в Индию?', 'Да, на любой банковский счёт в Индии или на UPI. Нужны номер счёта и IFSC банка или UPI ID получателя.')]),
  ('ae', 'en'): dict(
    path='/uae-to-india', title='Send money from UAE to India without charges | Barkat',
@@ -169,6 +170,7 @@ for g in (GROUP_RU, GROUP_AE):
     for p in g.values(): SWITCH[p] = g
 SWITCH['/#ru'] = {'en': '/', 'ru': '/ru/russia-to-india', 'hi': '/hi/russia-to-india', 'ml': '/ml/russia-to-india', 'ur': '/ur/russia-to-india'}
 SWITCH['/'] = {'en': '/', 'hi': '/hi/uae-to-india', 'ml': '/ml/uae-to-india', 'ur': '/ur/uae-to-india', 'ru': '/ru/uae-to-india'}
+for _p in help_page.HELP.values(): SWITCH[_p] = help_page.HELP
 
 # ---------------- design v2 (24.12.2026): new strings and data changes ----------------
 # New strings for the v2 design. {v} is a rupee amount, {a} the amount the client sends, {d} a date, {m} the market rate: the page script fills them in.
@@ -253,7 +255,9 @@ def nav(L, country=None, path='/'):
         seg = f'<div class="sw seg" role="navigation" aria-label="Country">{lab}<a href="{GROUP_AE.get(lg, GROUP_AE["en"])}"{' aria-current="page"' if country=='ae' else ''}>{L['c_ae']}</a><a href="{GROUP_RU.get(lg, GROUP_RU["en"])}"{' aria-current="page"' if country=='ru' else ''}>{L['c_ru']}</a></div>'
     sw = SWITCH.get(path, {'en': '/'})
     items = ''.join(f'<a href="{sw[k]}" hreflang="{k}" lang="{k}"{' aria-current="true"' if k==lg else ''}>{nm}</a>' for k, nm in LNAME if k in sw)
-    return f'<nav class="bar"><a class="logo" href="/">{COIN}Barkat</a>{seg}<div class="langs" role="navigation" aria-label="Language">{items}</div></nav>'
+    hn = e(help_page.HS[lg]['nav'])
+    hl = f'<a class="hlp" href="{help_page.HELP[lg]}" aria-label="{hn}"{' aria-current="page"' if path in help_page.HELP.values() else ''}><i aria-hidden="true">?</i><span>{hn}</span></a>'
+    return f'<nav class="bar"><a class="logo" href="/">{COIN}Barkat</a>{seg}{hl}<div class="langs" role="navigation" aria-label="Language">{items}</div></nav>'
 
 def calc(L, c, cur, amt, quick, line):
     n = N[L['lang']]
@@ -280,8 +284,9 @@ def btns(L):
 def faq_html(items):
     return ''.join(f'<details{" open" if i==0 else ""}><summary class="q"><span>{e(q)}</span><i aria-hidden="true"></i></summary><div class="a">{e(a)}</div></details>' for i, (q, a) in enumerate(items))
 
-def faq_sec(L, items):
-    return f'<section class="sec"><div class="w n"><div class="sh"><div class="kick">{L["questions"]}</div><h2>{N[L["lang"]]["faq_h"]}</h2></div><div class="faq">{faq_html(items)}</div></div></section>'
+def faq_sec(L, items, c=None):
+    more = f'<p class="faqm"><a href="{help_page.link(L["lang"], {"ru": "ru", "ae": "uae"}.get(c, ""))}">{e(help_page.HS[L["lang"]]["faq"])}</a></p>'
+    return f'<section class="sec"><div class="w n"><div class="sh"><div class="kick">{L["questions"]}</div><h2>{N[L["lang"]]["faq_h"]}</h2></div><div class="faq">{faq_html(items)}</div>{more}</div></section>'
 
 def faq_ld(items):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
@@ -315,7 +320,7 @@ def final_and_foot(L):
 <footer class="ft"><div class="w"><div class="ftg"><div><div class="logo">{COIN}Barkat</div><p>{L['foot']}</p><small>© 2026 Barkat</small></div>
 <div><b>{L['send']}</b><a href="{GROUP_AE[lg]}">{L['f_ae']}</a><a href="{GROUP_RU[lg]}">{L['f_ru']}</a><a href="/aed-to-inr">{L['f_aed']}</a><a href="{'/ru/rub-to-inr' if lg == 'ru' else '/rub-to-inr'}">{L['f_rub']}</a></div>
 <div>{GLOBE}<a href="/" lang="en">English</a><a href="/hi/russia-to-india" lang="hi">हिन्दी</a><a href="/ml/uae-to-india" lang="ml">മലയാളം</a><a href="/ur/uae-to-india" lang="ur">اردو</a><a href="/ru/russia-to-india" lang="ru">Русский</a></div>
-<div><b>{L['support']}</b><a href="{MGR}" dir="ltr">@barkat_help</a><a href="mailto:{MAIL}" dir="ltr">{MAIL}</a><a href="/terms">{L['terms']}</a><a href="/privacy">{L['privacy']}</a></div></div></div></footer>
+<div><b>{L['support']}</b><a href="{help_page.HELP[lg]}">{e(help_page.HS[lg]['foot'])}</a><a href="{MGR}" dir="ltr">@barkat_help</a><a href="mailto:{MAIL}" dir="ltr">{MAIL}</a><a href="/terms">{L['terms']}</a><a href="/privacy">{L['privacy']}</a></div></div></div></footer>
 <script src="/assets/app2.js?v={VER}" defer></script></body></html>'''
 
 def hero(L, D, c, crumbs='', navpath=None):
@@ -377,17 +382,19 @@ def _country_main(c, lg, navpath=None):
     D = COUNTRY[(c, lg)]; L = LANGS[lg]
     mq = ''.join(f'<span>{t}</span><i></i>' for _, a, b in D['trust'] for t in (a, b)) * 4
     steps = ''.join(f'<div class="hw"><span class="c">{i+1}</span><div><h3>{a}</h3><p>{b}</p></div></div>' for i, (a, b) in enumerate(D['steps']))
-    ways = ''.join(f'<div class="way"><div class="cur">{e(t)}</div><div><h3>{a}</h3><p>{b}</p></div><span class="pill {st}">{p}</span></div>' for t, a, b, p, st in D['topup'])
+    hs = help_page.HS[lg]; hw = help_page.WAYS[c]
+    how = lambda i: f'<a class="howto" href="{help_page.link(lg, hw[i])}">{e(hs["howto"])}</a>' if i < len(hw) and hw[i] else ''
+    ways = ''.join(f'<div class="way"><div class="cur">{e(t)}</div><div><h3>{a}</h3><p>{b}</p>{how(i)}</div><span class="pill {st}">{p}</span></div>' for i, (t, a, b, p, st) in enumerate(D['topup']))
     rows = ''.join(f'<div><span>{v:,} {"₽" if c=="ru" else "AED"}</span><b data-row="{v}" data-c="{c}"></b></div>' for v in D['rows'])
     return hero(L, D, c, navpath=navpath) + f'''
 <div class="mq" aria-hidden="true"><div>{mq}</div></div>
 {why(L, D, c)}
-<section class="stp" id="how"><div class="w"><div class="sh"><div class="kick">{L['how']}</div><h2>{D['how_h']}</h2></div><div class="track"><i aria-hidden="true">₹</i>{steps}</div></div></section>
+<section class="stp" id="how"><div class="w"><div class="sh"><div class="kick">{L['how']}</div><h2>{D['how_h']}</h2></div><div class="track"><i aria-hidden="true">₹</i>{steps}</div><a class="hmore" href="{help_page.link(lg, 'ru' if c == 'ru' else 'uae')}"><i aria-hidden="true">?</i>{e(hs['steps'])}</a></div></section>
 <section class="sec"><div class="w n"><div class="sh"><div class="kick">{L['topup']}</div><h2>{D['topup_h']}</h2></div><div class="ways">{ways}</div></div></section>
 <section class="rate"><div class="w"><div class="rgrid"><div><h2 class="kick"><i></i>{D['rate_h']} · <span data-r="date" data-c="{c}"></span></h2><div class="rbig" data-r="{D['big']}"></div><p>{D['rate_note']}</p><p class="rl"><a href="{D['rate_link'][0]}">{D['rate_link'][1]}</a></p></div>
 <div><div class="rt">{rows}</div><p class="fine">{L['approx']}</p></div></div></div></section>
 {common_tail(L, D['hi'])}
-{faq_sec(L, D['faq'])}'''
+{faq_sec(L, D['faq'], c)}'''
 
 def country_page(c, lg):
     D = COUNTRY[(c, lg)]; L = LANGS[lg]
@@ -403,7 +410,7 @@ def rate_page(path, D):
     page = head(L, D['title'], D['desc'], path, alts, ld=[ORG, faq_ld(D['faq'])], og=f'og-{c}-{L["lang"]}.png') + f'''<header class="hero"><div class="mandala" aria-hidden="true">{MANDALA}</div><div class="w">{nav(L, None, path)}
 <div class="hgrid"><div class="hl"><h1>{e(D['h1'])}</h1><div class="rbig" data-r="{D['big']}"></div><p class="sub">{D['note']} <span data-r="date" data-c="{c}"></span></p>
 <div class="rt">{rows}</div><div class="cta"><a class="b1" href="{D['cta'][0]}">{D['cta'][1]}</a></div></div>{calc(L, c, D['cur'], D['amt'], D['quick'], D['line'])}</div></div></header>
-{bankcmp(L, D['amt']) if c == 'ru' else ''}{faq_sec(L, D['faq'])}{common_tail(L)}{final_and_foot(L)}'''
+{bankcmp(L, D['amt']) if c == 'ru' else ''}{faq_sec(L, D['faq'], c)}{common_tail(L)}{final_and_foot(L)}'''
     return path, deep(page, c, L['lang'])
 
 def uniq_ids(h, sfx):
@@ -435,9 +442,16 @@ def write(path, page):
     open(fp, 'w').write(page)
 
 if __name__ == '__main__':
+    # The help screens (110 pictures) are kept once: in src/help here, or only in dist/assets/help in the repository.
+    # A build without src/help keeps the pictures that are already in dist.
+    kept = None
+    if not os.path.isdir('src/help') and os.path.isdir(OUT + '/assets/help'):
+        kept = tempfile.mkdtemp(dir='.'); shutil.move(OUT + '/assets/help', kept + '/help')
     shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + '/assets/fonts')
+    if kept: shutil.move(kept + '/help', OUT + '/assets/help'); os.rmdir(kept)   # back at once, so a failed build cannot lose them
     pages = [home_page()] + [country_page(c, l) for (c, l) in COUNTRY] + [rate_page(p, d) for p, d in RATEPAGES.items()]
     pages += [legal_page('/terms', 'Terms of use'), legal_page('/privacy', 'Privacy policy')]
+    pages += help_page.pages(sys.modules[__name__])
     for p, h in pages: write(p, h)
     # 404
     open(OUT + '/404.html', 'w').write(legal_page('/404', 'Page not found')[1].replace('This document will be published here soon.', 'This page does not exist. Go to <a href="/">the home page</a>.'))
@@ -451,6 +465,12 @@ if __name__ == '__main__':
     for w in (400, 700):
         shutil.copy(f'{F}noto-naskh-arabic/files/noto-naskh-arabic-arabic-{w}-normal.woff2', f'{OUT}/assets/fonts/noto-naskh-{w}.woff2')
     for f in os.listdir('src/img'): shutil.copy('src/img/' + f, OUT + '/assets/' + f)
+    # help: styles, script, the shared text file and the screens (src/help, made from the prototype and the live bot)
+    help_page.assets(sys.modules[__name__])
+    if os.path.isdir('src/help'):
+        os.makedirs(OUT + '/assets/help', exist_ok=True)
+        for f in sorted(os.listdir('src/help')): shutil.copy('src/help/' + f, OUT + '/assets/help/' + f)
+    assert not help_page.missing_pictures(sys.modules[__name__]), help_page.missing_pictures(sys.modules[__name__])[:5]
     open(f'{OUT}/{YANDEX_VERIFY[0]}', 'wb').write(YANDEX_VERIFY[1])
     open(f'{OUT}/{INDEXNOW_KEY}.txt', 'w').write(INDEXNOW_KEY)  # IndexNow: lets Bing and Yandex index new pages without an account
     # rates.json fallback (replaced by the GitHub Action)
