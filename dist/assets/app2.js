@@ -12,6 +12,19 @@
   var conv = function (c, v) { v = Math.max(0, +v || 0); return c === 'ae' ? v * aedB() : v / rubPerInr(); };
   // "Typical exchange house" on the page: market rate minus 0.5% and a fee of 20 AED per transfer (the page says so under the comparison).
   var house = function (v) { return Math.max(0, v - 20) * mkt() * 0.995; };
+  // "A large bank's app" on the Russia pages is an estimate from one dated check, the page says so under the comparison:
+  // a rate worse than the Central Bank rate by data-mk, a fee of data-fee with a minimum of data-min rubles.
+  var bank = function (w, v, g, cur) {
+    if (!w || !(v > 0)) return;
+    var bb = w.querySelector('[data-bk="bank"]'), bo = w.querySelector('[data-bk="our"]'); if (!bb || !bo) return;   // a page cached from before this block became live
+    var mk = +w.dataset.mk, fee = +w.dataset.fee, min = +w.dataset.min, net = v / (1 + fee);
+    if (net * fee < min) net = Math.max(0, v - min);
+    var b = net / (rubPerInr() * (1 + mk)), p = (Math.min(b, g) / (g || 1) * 100).toFixed(2) + '%';
+    fill(w.querySelector('[data-bk-h]'), { a: num(v) + cur });
+    q('[data-bk-bar]', w).forEach(function (e) { if (e.classList.contains('b1o')) e.style.flex = '0 0 ' + p; else e.style.width = p; });
+    bb.textContent = inr(b); bo.textContent = inr(g);
+    fill(w.querySelector('[data-bk-d]'), { v: inr(Math.max(0, g - b)) });
+  };
   var fill = function (el, map) { if (!el) return; var t = el.getAttribute('data-t') || ''; for (var k in map) t = t.replace('{' + k + '}', map[k]); el.textContent = t; };
   var TT = {
     hi: { send: function (x) { return x + ' घर भेजें'; }, note: function (d, f) { return (f ? 'उदाहरण, रेट ' : 'रेट ') + d + '। भेजने से पहले ऐप में सही रकम दिखती है।'; }, cb: 'सेंट्रल बैंक' },
@@ -44,6 +57,7 @@
     if (btn) btn.textContent = T.send(s);
     q('[data-q]', f).forEach(function (b) { b.classList.toggle('on', +b.dataset.q === v); });
     fill(f.parentNode.querySelector('[data-recv]'), { v: s });
+    if (c === 'ru') bank(root.querySelector('[data-bank]'), v, g, cur);
     var w = root.querySelector('[data-why="' + c + '"]');
     if (!w) return;
     if (c === 'ae') {
