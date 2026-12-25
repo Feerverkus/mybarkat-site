@@ -388,3 +388,28 @@ html[lang=hi] .big,html[lang=ml] .big,html[lang=ur] .big,html[lang=hi] .rbig,htm
   .hero .rt div{padding:3px 0}
   html[lang] .toast{bottom:-36px}
 }
+
+/* links to the step-by-step help pages (25.12.2026) */
+.hlp{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--cream);text-decoration:none;padding:5px 14px 5px 6px;border-radius:999px;border:1px solid rgba(244,239,226,.28);white-space:nowrap}
+.hlp i{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1F1600;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px;font-family:'Anek Latin',Inter,sans-serif}
+.hlp:hover{border-color:rgba(244,239,226,.6)}
+.hlp[aria-current]{border-color:var(--gold)}
+.bar>.hlp:nth-child(2){margin-left:auto}
+[dir=rtl] .bar>.hlp:nth-child(2){margin-left:0;margin-right:auto}
+.hmore{display:inline-flex;align-items:center;gap:12px;margin-top:40px;min-height:54px;padding:8px 22px 8px 12px;border-radius:14px;border:2px solid var(--g);color:var(--g);font-size:18px;font-weight:700;text-decoration:none}
+.hmore i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--g);color:var(--gold);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:18px;font-family:'Anek Latin',Inter,sans-serif}
+.hmore:hover{background:rgba(11,42,34,.07)}
+.howto{display:inline-block;margin-top:10px;color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.faqm{margin-top:22px}
+.faqm a{color:var(--green);font-weight:700;text-underline-offset:3px}
+@media (max-width:1099px){
+  .hlp{padding:0;border:0}.hlp span{display:none}.hlp i{width:32px;height:32px;font-size:18px}
+  .hlp::after{content:"";position:absolute;inset:-7px}
+}
+@media (max-width:760px){
+  .sw a{padding:0 12px}
+  .bar>.sw+.hlp{margin-inline-start:-4px}
+  .hmore{margin-top:26px;width:100%;justify-content:center;padding:8px 14px}
+}
+@media (max-width:374px){html[lang=ru] .bar>.sw+.hlp{display:none}}
+@media (max-width:349px){.bar>.sw+.hlp{display:none}}
