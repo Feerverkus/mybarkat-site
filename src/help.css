@@ -75,13 +75,49 @@ html[lang=ur] .hcontacts ul{justify-items:start}
   .hstep .hdo,.hstep .hwarn,.hstep details{grid-column:2}
   .hbtns{grid-template-columns:1fr 1fr}
 }
+/* Phones: a compact scale. The step text is 16px, secondary text 14px, a picture is at most 290px wide,
+   so a whole step fits on one screen of a large phone. Tap targets stay 44px or more. */
 @media (max-width:760px){
-  .help>.w{padding:0 16px}
-  .hhero{padding:2px 0 26px}
-  .hero .hhero h1{font-size:30px;margin-top:12px}
-  html[lang=ml] .hero .hhero h1{font-size:26px}
-  .hhero .sub{font-size:17px}
-  .hq{font-size:26px}
-  .hstep h3{font-size:21px}
-  .hdo{font-size:18px}
+  .help{font-size:15.5px;padding:2px 0 56px}
+  .help>.w{padding:0 14px}
+  .hhero{padding:0 0 20px}
+  html .hero .hhero h1{font-size:25px;line-height:1.16;margin-top:10px}
+  html[lang=ml] .hero .hhero h1{font-size:22px}
+  html[lang=hi] .hero .hhero h1,html[lang=ml] .hero .hhero h1{line-height:1.32}
+  html[lang=ur] .hero .hhero h1{line-height:1.5}
+  .hhero .sub{font-size:15.5px;margin-top:8px}
+  .hv{padding-top:18px}
+  .hq{font-size:21px;margin:2px 0 6px}
+  .hlead,.hintro{font-size:15px}
+  .hlead{margin-bottom:12px}
+  .hctys{gap:8px}
+  .hcty,.hrow{gap:12px;border-radius:16px;padding:10px 13px;min-height:58px}
+  .hcty b,.hrow b{font-size:16.5px}
+  .hcty small,.hrow small{font-size:14px}
+  html[lang=ru] .hcty small,html[lang=ru] .hrow small{font-size:13.5px}
+  .hflag{width:30px;height:22px}
+  .hchev{font-size:21px}
+  .hkick{font-size:12px;margin:18px 2px 6px}
+  .hic{width:38px;height:38px;border-radius:11px;font-size:16px}
+  .hic.s{font-size:12px}
+  .hn{font-size:13px}
+  .hpill{font-size:12.5px;padding:2px 9px}
+  .hcrumb{font-size:15px;padding:8px 0}
+  .hmeta{font-size:13.5px;margin-bottom:12px}
+  .hstep{border-radius:18px;padding:14px;margin-bottom:10px}
+  .hsth{gap:10px;margin-bottom:10px}
+  .hnum{width:30px;height:30px;font-size:15.5px}
+  .hstep h3{font-size:17.5px;line-height:1.25;margin-top:4px}
+  .hshot{max-width:290px;border-radius:14px;margin-bottom:12px}
+  .hdo{font-size:16px;margin-bottom:10px}
+  .hwarn{font-size:14.5px;padding:9px 11px;border-radius:12px;gap:9px;margin-bottom:10px}
+  .hwarn i{width:20px;height:20px;font-size:13px}
+  .hstep details{font-size:14.5px;padding-top:4px}
+  .hstep summary{padding:10px 0}
+  .hend{border-radius:18px;padding:16px 14px}
+  .hend h3{font-size:18px;margin-bottom:12px}
+  .hbtn{min-height:46px;border-radius:12px;font-size:15.5px}
+  .hcontacts{margin-top:24px;font-size:15px}
+  .hcontacts h2{font-size:17.5px;margin-bottom:8px}
+  .hsafe{font-size:13.5px}
 }
