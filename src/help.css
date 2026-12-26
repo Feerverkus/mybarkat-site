@@ -47,6 +47,8 @@ a.hcty:hover,a.hrow:hover{border-color:var(--green)}
 .hwarn i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-weight:800;font-size:14px;display:grid;place-items:center;margin-top:1px;font-family:'Anek Latin',Inter,sans-serif}
 .hwarn.limit{background:#FFF7DD;border-color:#F0DCA0}
 .hwarn.limit i{background:#B9851E}
+.hgo{margin:-2px 0 12px}
+.hgo a{display:inline-block;color:var(--green);font-weight:700;font-size:16.5px;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .hstep details{border-top:1px solid var(--line);padding-top:6px;font-size:16.5px}
 .hstep summary{font-weight:700;color:var(--green);padding:9px 0;cursor:pointer}
 .hstep details p{margin:6px 0;color:#33443C}
@@ -72,7 +74,7 @@ html[lang=ur] .hcontacts ul{justify-items:start}
   .hstep{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:26px;padding:22px}
   .hstep .hsth{grid-column:2}
   .hstep .hshot{grid-column:1;grid-row:1/span 5;margin:0}
-  .hstep .hdo,.hstep .hwarn,.hstep details{grid-column:2}
+  .hstep .hdo,.hstep .hwarn,.hstep .hgo,.hstep details{grid-column:2}
   .hbtns{grid-template-columns:1fr 1fr}
 }
 /* Phones: a compact scale. The step text is 16px, secondary text 14px, a picture is at most 290px wide,
@@ -112,6 +114,8 @@ html[lang=ur] .hcontacts ul{justify-items:start}
   .hdo{font-size:16px;margin-bottom:10px}
   .hwarn{font-size:14.5px;padding:9px 11px;border-radius:12px;gap:9px;margin-bottom:10px}
   .hwarn i{width:20px;height:20px;font-size:13px}
+  .hgo{margin:-2px 0 10px}
+  .hgo a{font-size:14.5px}
   .hstep details{font-size:14.5px;padding-top:4px}
   .hstep summary{padding:10px 0}
   .hend{border-radius:18px;padding:16px 14px}
