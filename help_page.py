@@ -5,9 +5,9 @@
 import html, json, os, re
 
 HELP = {'en': '/help', 'ru': '/ru/help', 'hi': '/hi/help', 'ml': '/ml/help', 'ur': '/ur/help'}
-ORDER = {'ru': [['start', 'ru_signup'], ['ru_qr', 'ru_cash', 'ru_usdt'], ['send_upi', 'ru_help']],
-         'uae': [['start', 'uae_signup'], ['uae_cash', 'uae_usdt', '#bank'], ['send_upi', 'uae_help']]}
-ICON = {'start': '★', 'signup': 'ID', 'qr': 'QR', 'cash': '₽', 'usdt': '₮', 'upi': '₹', 'help': '?', 'bank': 'B'}
+ORDER = {'ru': [['start', 'ru_signup'], ['ru_qr', 'ru_cash', 'ru_usdt'], ['send_upi', 'send_test', 'ru_help']],
+         'uae': [['start', 'uae_signup'], ['uae_cash', 'uae_usdt', '#bank'], ['send_upi', 'send_test', 'uae_help']]}
+ICON = {'start': '★', 'signup': 'ID', 'qr': 'QR', 'cash': '₽', 'usdt': '₮', 'upi': '₹', 'test': '✓', 'help': '?', 'bank': 'B'}
 WAYS = {'ru': ['ru-qr', 'ru-cash', 'ru-usdt'], 'ae': ['uae-cash', 'uae-usdt', None]}   # top-up methods on the landing pages, in page order
 # Words for the page itself and for the links to it from the other pages.
 HS = {
@@ -48,7 +48,7 @@ def link(lg, where=''):
 
 def pages(B):
     D = data(); by = {f['id']: f for f in D}; out = []
-    assert [f['id'] for f in D] == ['start', 'ru_signup', 'ru_qr', 'ru_cash', 'ru_usdt', 'send_upi', 'ru_help', 'uae_signup', 'uae_cash', 'uae_usdt', 'uae_help'], 'help-data.json: the list of guides changed'
+    assert [f['id'] for f in D] == ['start', 'ru_signup', 'ru_qr', 'ru_cash', 'ru_usdt', 'send_upi', 'send_test', 'ru_help', 'uae_signup', 'uae_cash', 'uae_usdt', 'uae_help'], 'help-data.json: the list of guides changed'
     for lg, _name in B.LNAME:
         L = B.LANGS[lg]; t = UI[lg]; h = HS[lg]; sfx = '_ru' if lg == 'ru' else ''
         esc = lambda s: html.escape(s, quote=True)
@@ -73,9 +73,11 @@ def pages(B):
             more = ''.join([f'<p><b>{esc(t["see"])}</b> {txt(y["see"], lg)}</p>' if y.get('see') else ''] + [f'<p>{txt(m, lg)}</p>' for m in y.get('more') or []]
                            + ([f'<ul>{"".join(f"<li>{txt(m, lg)}</li>" for m in y["wrong"])}</ul>'] if y.get('wrong') else []))
             warn = f'<p class="hwarn{"" if y.get("kind") == "safe" else " limit"}"><i aria-hidden="true">!</i><span>{txt(y["warn"], lg)}</span></p>' if y.get('warn') else ''
+            # a step can point to another guide ("go": its id): a link under the advice
+            go = f'<p class="hgo"><a href="#{by[s["go"]]["hash"]}">{esc(h["howto"])}: {esc(by[s["go"]]["t"][lg]["menu"])}</a></p>' if s.get('go') else ''
             return f'''<div class="hstep" id="{sid}"><div class="hsth"><span class="hnum">{i}</span><h3>{txt(y["title"], lg)}</h3></div>
 <div class="hshot"><img src="/assets/help/{s["img"]}{sfx}.jpg" width="926" height="1175" loading="lazy" decoding="async" alt="{esc(y["title"])}"></div>
-<p class="hdo">{txt(y["do"], lg)}</p>{warn}{f'<details><summary>{esc(t["more"])}</summary>{more}</details>' if more else ''}</div>'''
+<p class="hdo">{txt(y["do"], lg)}</p>{warn}{go}{f'<details><summary>{esc(t["more"])}</summary>{more}</details>' if more else ''}</div>'''
 
         def guide(f):
             x = f['t'][lg]; c = f['country']                      # 'ru', 'uae' or 'all' (the guide is in both lists)
