@@ -5,8 +5,8 @@
 import html, json, os, re
 
 HELP = {'en': '/help', 'ru': '/ru/help', 'hi': '/hi/help', 'ml': '/ml/help', 'ur': '/ur/help'}
-ORDER = {'ru': [['start', 'ru_signup'], ['ru_qr', 'ru_cash', 'ru_usdt'], ['send_upi', 'send_test', 'ru_help']],
-         'uae': [['start', 'uae_signup'], ['uae_cash', 'uae_usdt', '#bank'], ['send_upi', 'send_test', 'uae_help']]}
+ORDER = {'ru': [['start', 'ru_signup'], ['ru_qr', 'ru_cash', 'ru_usdt'], ['send_test', 'send_upi', 'ru_help']],
+         'uae': [['start', 'uae_signup'], ['uae_cash', 'uae_usdt', '#bank'], ['send_test', 'send_upi', 'uae_help']]}
 ICON = {'start': '★', 'signup': 'ID', 'qr': 'QR', 'cash': '₽', 'usdt': '₮', 'upi': '₹', 'test': '✓', 'help': '?', 'bank': 'B'}
 WAYS = {'ru': ['ru-qr', 'ru-cash', 'ru-usdt'], 'ae': ['uae-cash', 'uae-usdt', None]}   # top-up methods on the landing pages, in page order
 # Words for the page itself and for the links to it from the other pages.
