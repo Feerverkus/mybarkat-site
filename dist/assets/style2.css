@@ -90,7 +90,9 @@ p{margin:0}
 .fine{font-size:13.5px;color:var(--mut);margin-top:10px}
 .stk{position:absolute;right:-18px;top:150px;width:104px;height:104px;border-radius:50%;background:#C8361F;color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-stretch:112%;line-height:1;transform:rotate(11deg);box-shadow:0 12px 24px -10px rgba(0,0,0,.6)}
 .stk b{display:block;font-size:30px}.stk small{display:block;max-width:86px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-@media (min-width:761px){.ticket.hm .stk{top:235px}}
+/* UAE ticket on a desktop: the sticker sits on the top corner, as on a phone, so it never covers the switch, the amount or a wrapped label */
+@media (min-width:761px){.ticket.hm .stk{top:-36px;right:-18px}[dir=rtl] .ticket.hm .stk{right:auto;left:-18px}.ticket.hm .tk{padding-right:92px}[dir=rtl] .ticket.hm .tk{padding-right:0;padding-left:92px}}
+@media (min-width:761px) and (max-width:1023px){.ticket.hm [data-today]{display:none}.ticket.hm .tk{padding-right:70px}[dir=rtl] .ticket.hm .tk{padding-right:0;padding-left:70px}}
 .toast{position:absolute;left:-74px;bottom:-80px;background:var(--gold);color:#1F1600;border-radius:20px;padding:14px 18px 14px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 22px 40px -16px rgba(0,0,0,.7);animation:bob 4.5s ease-in-out infinite}
 .toast i{width:42px;height:42px;border-radius:50%;background:#12A05C;color:#fff;display:grid;place-items:center;flex:none}
 .toast i svg{width:22px;height:22px}
@@ -377,7 +379,7 @@ html[lang=hi] .big,html[lang=ml] .big,html[lang=ur] .big,html[lang=hi] .rbig,htm
   .fine{margin-top:8px}
   .stk{top:124px;width:96px;height:96px}.stk b{font-size:27px}.stk small{font-size:12px}
   .mode{margin-top:6px}.mode button{min-height:36px;font-size:13.5px;padding:4px 8px}.mode button b{font-size:13.5px}
-  .ticket.hm .stk{top:210px}
+  .ticket.hm .stk{top:-14px;right:-22px;width:84px;height:84px}[dir=rtl] .ticket.hm .stk{left:-22px}.ticket.hm .stk b{font-size:24px}.ticket.hm .stk small{font-size:11px;max-width:74px}
   .toast{bottom:-76px;padding:10px 16px 10px 11px}.toast b{font-size:17.5px}
   html[lang=ml] .toast,html[lang=ur] .toast{bottom:-52px}
   html[lang=ml] .ticket .fine,html[lang=ur] .ticket .fine{display:none}
