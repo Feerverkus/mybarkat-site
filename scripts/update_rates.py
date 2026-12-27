@@ -3,7 +3,8 @@
 import json, re, sys, urllib.request, datetime
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'rates.json'
-MARKUP = 0.05
+MARKUP = 0.07        # UAE: top-up from a bank account or with own USDT
+MARKUP_CASH = 0.05   # UAE: top-up with cash
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; BarkatRates/1.0)'}
 
 def get(url):
@@ -39,7 +40,8 @@ try:
     j = json.loads(get('https://open.er-api.com/v6/latest/AED'))
     inr = float(j['rates']['INR'])
     assert 10 < inr < 60
-    out['ae'] = {'source': 'Exchange Rate API (market)', 'date': msk.strftime('%Y-%m-%d'), 'inr_per_aed_market': round(inr, 4), 'barkat_markup': MARKUP, 'inr_per_aed_barkat': round(inr * (1 + MARKUP), 4)}
+    out['ae'] = {'source': 'Exchange Rate API (market)', 'date': msk.strftime('%Y-%m-%d'), 'inr_per_aed_market': round(inr, 4), 'barkat_markup': MARKUP, 'inr_per_aed_barkat': round(inr * (1 + MARKUP), 4),
+                 'barkat_markup_cash': MARKUP_CASH, 'inr_per_aed_barkat_cash': round(inr * (1 + MARKUP_CASH), 4)}
 except Exception as ex:
     print('AED failed:', ex)
 
