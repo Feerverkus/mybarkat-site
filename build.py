@@ -102,20 +102,20 @@ COUNTRY = {
         ('Можно ли перевести деньги на карту в Индию?', 'Да, на любой банковский счёт в Индии или на UPI. Нужны номер счёта и IFSC банка или UPI ID получателя.')]),
  ('ae', 'en'): dict(
    path='/uae-to-india', title='Send money from UAE to India without charges | Barkat',
-   desc='Transfer money from Dubai to India with no fee and 5% more rupees than the market rate. To UPI or any Indian bank, usually in about 45 minutes.',
+   desc='Transfer money from Dubai to India with no fee and up to 7% more rupees than the market rate. To UPI or any Indian bank, usually in about 45 minutes.',
    badge='For Indians in the UAE', h1=('How to send money from Dubai to India ', 'without charges.'),
-   lead='No transfer fee, and your family gets 5% more rupees than the market rate. On UPI or any Indian bank, usually in about 45 minutes.',
+   lead='No transfer fee, and your family gets up to 7% more rupees than the market rate. On UPI or any Indian bank, usually in about 45 minutes.',
    cur='AED', amt=1000, quick=[500, 1000, 2000, 5000], line='ae-line',
-   trust=[('bank', 'UPI or any bank', 'SBI, HDFC, ICICI and others'), ('clock', 'About 45 minutes', 'No more than 1.5 hours'), ('zero', '₹0 transfer fee', '+5% to the market rate')],
+   trust=[('bank', 'UPI or any bank', 'SBI, HDFC, ICICI and others'), ('clock', 'About 45 minutes', 'No more than 1.5 hours'), ('zero', '₹0 transfer fee', 'Up to +7% to the market rate')],
    how_h='Free money transfer to India from UAE: 3 steps',
-   steps=[('Register in 3 minutes', 'Email, Emirates ID and a selfie. In the app.'), ('Top up your balance', 'Cash with a manager, or exchange dirhams to rupees in the app via USDT.'), ('Send home', 'Choose UPI or a bank account. Your family gets 5% more rupees.')],
+   steps=[('Register in 3 minutes', 'Email, Emirates ID and a selfie. In the app.'), ('Top up your balance', 'Cash with a manager, or exchange dirhams to rupees in the app via USDT.'), ('Send home', 'Choose UPI or a bank account. Your family gets up to 7% more rupees.')],
    topup_h='Three ways to top up your balance', topup=[('AED', 'Cash with a manager', 'A Barkat manager comes to your camp, warehouse or home, counts the dirhams with you and confirms by QR.'),
      ('AED · USDT · ₹', 'Exchange dirhams to rupees in the app', 'Buy USDT with dirhams right in Barkat, then send it home as rupees. No exchange house queue, no taxi.'),
      ('USDT TRC-20', 'Your own USDT', 'Already have USDT? Send it to your Barkat balance and transfer to India in rupees.')],
-   rate_h='AED to INR today', big='ae-big', rate_note='Market rate +5% with Barkat. No transfer fee.', rows=[500, 1000, 2000, 5000], rate_link=('/aed-to-inr', 'AED to INR rate and converter'),
+   rate_h='AED to INR today', big='ae-big', rate_note='Market rate +7% when you top up from your bank account or with your own USDT, +5% with cash. No transfer fee.', rows=[500, 1000, 2000, 5000], rate_link=('/aed-to-inr', 'AED to INR rate and converter'),
    hi=None,
-   faq=[('How to transfer money from Dubai to India without charges?', 'With Barkat there is no transfer fee. Your family also gets 5% more rupees than the market rate, on UPI or any Indian bank.'),
-        ('What is the best app to send money to India from UAE?', 'Pick an app with no transfer fee and a rate above the market. Barkat gives +5% to the market rate, works in the browser and on Android.'),
+   faq=[('How to transfer money from Dubai to India without charges?', 'With Barkat there is no transfer fee. Your family also gets up to 7% more rupees than the market rate: +7% when you top up from your bank account or with your own USDT, +5% with cash. On UPI or any Indian bank.'),
+        ('What is the best app to send money to India from UAE?', 'Pick an app with no transfer fee and a rate above the market. Barkat gives up to +7% to the market rate, works in the browser and on Android.'),
         ('Is there tax on sending money from Dubai to India?', 'Barkat charges no transfer fee. Tax rules in India depend on your situation, so check with a tax adviser for your case.'),
         ('How long does a transfer take?', 'Usually about 45 minutes, and no more than 1.5 hours.'),
         ('How do I top up my balance?', 'Three ways: hand cash in AED to a Barkat manager, buy USDT in the app, or send your own USDT.')]),
@@ -128,9 +128,9 @@ RATEPAGES = {
  '/ru/rub-to-inr': dict(c='ru', L=RU, title='Курс рубля к рупии (Индия) на сегодня | Barkat', desc='Курс индийской рупии к рублю на сегодня по ЦБ РФ и калькулятор. Перевод в Индию без комиссии.',
    h1='Курс рубля к индийской рупии на сегодня', big='ru-big', note='Курс ЦБ РФ, обновляется каждый день.', rows=[1000, 5000, 10000, 30000, 60000, 100000], cur='RUB', amt=10000, quick=[5000, 10000, 30000, 60000], line='ru-line',
    cta=('/ru/russia-to-india', 'Перевести деньги в Индию'), faq=[('Какой курс рубля к индийской рупии сегодня?', 'Barkat использует официальный курс ЦБ РФ на день перевода. Он показан вверху страницы и обновляется автоматически.'), ('Сколько рупий получит семья за 10 000 рублей?', 'Введите сумму в калькулятор выше. Комиссии за перевод нет, семья получает всю сумму по курсу ЦБ.')]),
- '/aed-to-inr': dict(c='ae', L=EN, title='AED to INR today: dirham to rupee rate | Barkat', desc='UAE dirham to Indian rupee rate today and a converter. With Barkat your family gets 5% more rupees than the market rate, with no fee.',
-   h1='AED to INR rate today', big='ae-big', note='Market rate +5% with Barkat. Updated every day.', rows=[100, 500, 1000, 2000, 5000, 10000], cur='AED', amt=1000, quick=[500, 1000, 2000, 5000], line='ae-line',
-   cta=('/uae-to-india', 'Send money from UAE to India'), faq=[('What is the AED to INR rate today?', 'The market rate is shown at the top of this page and updates automatically. With Barkat you get 5% more than the market rate.'), ('How many rupees for 1,000 dirhams?', 'Type the amount in the converter above to see how many rupees your family gets with Barkat, with no transfer fee.')]),
+ '/aed-to-inr': dict(c='ae', L=EN, title='AED to INR today: dirham to rupee rate | Barkat', desc='UAE dirham to Indian rupee rate today and a converter. With Barkat your family gets up to 7% more rupees than the market rate, with no fee.',
+   h1='AED to INR rate today', big='ae-big', note='Market rate +7% with Barkat when you top up from your bank account or with your own USDT, +5% with cash. Updated every day.', rows=[100, 500, 1000, 2000, 5000, 10000], cur='AED', amt=1000, quick=[500, 1000, 2000, 5000], line='ae-line',
+   cta=('/uae-to-india', 'Send money from UAE to India'), faq=[('What is the AED to INR rate today?', 'The market rate is shown at the top of this page and updates automatically. With Barkat you get up to 7% more than the market rate: +7% when you top up from your bank account or with your own USDT, +5% with cash.'), ('How many rupees for 1,000 dirhams?', 'Type the amount in the converter above to see how many rupees your family gets with Barkat, with no transfer fee.')]),
 }
 
 import lang_data
@@ -139,20 +139,20 @@ COUNTRY.update(_C)
 # UAE page in Russian (text from the approved RU mockup)
 COUNTRY[('ae', 'ru')] = dict(path='/ru/uae-to-india',
   title='Перевод денег из ОАЭ в Индию без комиссии | Barkat',
-  desc='Как перевести деньги из Дубая в Индию без комиссии и на 5% больше рупий, чем по рыночному курсу. На UPI или любой банк Индии, обычно за 45 минут.',
+  desc='Как перевести деньги из Дубая в Индию без комиссии и до 7% больше рупий, чем по рыночному курсу. На UPI или любой банк Индии, обычно за 45 минут.',
   badge='Для индийцев в ОАЭ', h1=('Как перевести деньги из ОАЭ в Индию. ', 'Без комиссии.'),
-  lead='Без комиссии за перевод, и семья получает на 5% больше рупий, чем по рыночному курсу. На UPI или в любой банк Индии, обычно примерно за 45 минут.',
+  lead='Без комиссии за перевод, и семья получает до 7% больше рупий, чем по рыночному курсу. На UPI или в любой банк Индии, обычно примерно за 45 минут.',
   cur='AED', amt=1000, quick=[500, 1000, 2000, 5000], line='ae-line',
-  trust=[('bank', 'UPI или любой банк', 'SBI, HDFC, ICICI и другие'), ('clock', 'Около 45 минут', 'Не дольше 1,5 часа'), ('zero', '₹0 комиссия', '+5% к рыночному курсу')],
+  trust=[('bank', 'UPI или любой банк', 'SBI, HDFC, ICICI и другие'), ('clock', 'Около 45 минут', 'Не дольше 1,5 часа'), ('zero', '₹0 комиссия', 'До +7% к рыночному курсу')],
   how_h='Перевод из ОАЭ в Индию без комиссии: 3 шага',
-  steps=[('Регистрация за 3 минуты', 'Email, Emirates ID и селфи. В приложении.'), ('Пополните баланс', 'Наличные через менеджера или обмен дирхамов на рупии в приложении через USDT.'), ('Отправьте домой', 'Выберите UPI или банковский счёт. Семья получает на 5% больше рупий.')],
+  steps=[('Регистрация за 3 минуты', 'Email, Emirates ID и селфи. В приложении.'), ('Пополните баланс', 'Наличные через менеджера или обмен дирхамов на рупии в приложении через USDT.'), ('Отправьте домой', 'Выберите UPI или банковский счёт. Семья получает до 7% больше рупий.')],
   topup_h='Три способа пополнить баланс',
   topup=[('AED', 'Наличные через менеджера', 'Менеджер Barkat приедет в лагерь, на склад или домой, пересчитает дирхамы при вас и подтвердит по QR.'), ('AED · USDT · ₹', 'Обмен дирхамов на рупии в приложении', 'Купите USDT за дирхамы прямо в Barkat и отправьте домой в рупиях. Без очереди в обменнике и без такси.'), ('USDT TRC-20', 'Свой USDT', 'Уже есть USDT? Пополните баланс Barkat и переводите в Индию в рупиях.')],
-  rate_h='Курс дирхама к рупии на сегодня', big='ae-big', rate_note='Рыночный курс +5% с Barkat. Без комиссии.', rows=[500, 1000, 2000, 5000],
+  rate_h='Курс дирхама к рупии на сегодня', big='ae-big', rate_note='Курс на 7% выше рынка при пополнении со счёта или своим USDT, на 5% выше наличными. Без комиссии.', rows=[500, 1000, 2000, 5000],
   rate_link=('/aed-to-inr', 'Курс AED к INR и калькулятор'),
   hi=None,
-  faq=[('Как перевести деньги из Дубая в Индию без комиссии?', 'С Barkat комиссии за перевод нет. Семья ещё и получает на 5% больше рупий, чем по рыночному курсу, на UPI или в любой банк Индии.'),
-       ('Какое приложение лучше для перевода денег из ОАЭ в Индию?', 'Выбирайте приложение без комиссии и с курсом выше рыночного. Barkat даёт +5% к рыночному курсу и работает в браузере и на Android.'),
+  faq=[('Как перевести деньги из Дубая в Индию без комиссии?', 'С Barkat комиссии за перевод нет. Семья ещё и получает до 7% больше рупий, чем по рыночному курсу: на 7% больше при пополнении со счёта или своим USDT, на 5% больше наличными. На UPI или в любой банк Индии.'),
+       ('Какое приложение лучше для перевода денег из ОАЭ в Индию?', 'Выбирайте приложение без комиссии и с курсом выше рыночного. Barkat даёт до +7% к рыночному курсу и работает в браузере и на Android.'),
        ('Есть ли налог на перевод денег из Дубая в Индию?', 'Barkat не берёт комиссию за перевод. Налоговые правила в Индии зависят от вашей ситуации, уточните у налогового консультанта.'),
        ('Сколько идёт перевод?', 'Обычно около 45 минут и не дольше 1,5 часа.'),
        ('Как пополнить баланс?', 'Три способа: отдать наличные дирхамы менеджеру Barkat, купить USDT в приложении или отправить свой USDT.')])
@@ -175,59 +175,60 @@ for _p in help_page.HELP.values(): SWITCH[_p] = help_page.HELP
 # ---------------- design v2 (24.12.2026): new strings and data changes ----------------
 # New strings for the v2 design. {v} is a rupee amount, {a} the amount the client sends, {d} a date, {m} the market rate: the page script fills them in.
 N = {
- 'en': dict(home='Home', work='I work in', stk_ae='to market', stk_ru='fee', recv='{v} received', toast2='Amma · UPI · just now',
+ 'en': dict(m_h='How you top up', m_bank='Bank or USDT', m_cash='Cash', home='Home', work='I work in', stk_ae='to market', stk_ru='fee', recv='{v} received', toast2='Amma · UPI · just now',
    more='{v} more than the market rate', why='Why Barkat', cmp_h='From {a} your family gets',
-   cmp=[('Typical exchange house', 'rate below market, plus a fee'), ('Market rate', 'what the rate boards show'), ('Barkat', 'market rate +5%, no fee')],
+   cmp=[('Typical exchange house', 'rate below market, plus a fee'), ('Market rate', 'what the rate boards show'), ('Barkat', 'up to +7% to the market rate, no fee')],
    less='{v} less', most='the most rupees', cmp_note='Typical exchange house: market rate minus 0.5% and a fee of 20 AED per transfer. Market rate on {d}: 1 AED = ₹{m}.',
    ru_h='What a transfer from Russia costs', ru1='Transfer fee. Nothing is taken from the amount you send.', ru2='The Central Bank of Russia rate of the day, with no markup.', ru3='From {a}. You see the exact rupees before you send.',
    p_dxb='Dubai and Sharjah', p_uae='Anywhere in the UAE', p_soon='Coming soon', p_ru='Any city in Russia', p_msk='Moscow and Moscow Region',
    card=('Bank transfer', 'Send dirhams from your own UAE bank account, straight from your bank app. No exchange house queue, no taxi.'),
-   ae_s2='Hand dirhams to a Barkat manager, or send your own USDT.', ae_top='Hand cash in dirhams to a Barkat manager, or send your own USDT. Bank transfer from your own UAE account is coming soon.',
+   ae_s2='Hand dirhams to a Barkat manager, or send your own USDT.', ae_top='Send dirhams from your own UAE bank account, hand cash in dirhams to a Barkat manager, or send your own USDT.',
    safe_lead='If someone asks for any of this in the name of Barkat, it is not us. Stop and write to support.', faq_h='Before you send'),
- 'ru': dict(home='Дом', work='Страна работы', stk_ae='к рынку', stk_ru='комиссия', recv='{v} получено', toast2='Мама · UPI · только что',
+ 'ru': dict(m_h='Как пополняете', m_bank='Со счёта или USDT', m_cash='Наличные', home='Дом', work='Страна работы', stk_ae='к рынку', stk_ru='комиссия', recv='{v} получено', toast2='Мама · UPI · только что',
    more='на {v} больше, чем по рыночному курсу', why='Почему Barkat', cmp_h='С {a} семья получит',
-   cmp=[('Обычный обменник', 'курс ниже рынка и комиссия'), ('Рыночный курс', 'как на табло курсов'), ('Barkat', 'рыночный курс +5%, без комиссии')],
+   cmp=[('Обычный обменник', 'курс ниже рынка и комиссия'), ('Рыночный курс', 'как на табло курсов'), ('Barkat', 'до +7% к рыночному курсу, без комиссии')],
    less='на {v} меньше', most='больше всего рупий', cmp_note='Обычный обменник: рыночный курс минус 0,5% и комиссия 20 AED за перевод. Рыночный курс на {d}: 1 AED = ₹{m}.',
    ru_h='Сколько стоит перевод из России', ru1='Комиссия за перевод. С суммы ничего не удерживается.', ru2='Курс Банка России на день перевода, без наценки.', ru3='С {a}. Точную сумму в рупиях видно до отправки.',
    p_dxb='Дубай и Шарджа', p_uae='Вся территория ОАЭ', p_soon='Скоро', p_ru='Любой город России', p_msk='Москва и Московская область',
    card=('Переводом со счёта', 'Переводите дирхамы со своего счёта в банке ОАЭ, прямо из приложения банка. Без очереди в обменнике и без такси.'),
-   ae_s2='Отдайте дирхамы менеджеру Barkat или отправьте свой USDT.', ae_top='Отдайте наличные дирхамы менеджеру Barkat или отправьте свой USDT. Перевод со своего счёта в банке ОАЭ скоро появится.',
+   ae_s2='Отдайте дирхамы менеджеру Barkat или отправьте свой USDT.', ae_top='Переведите дирхамы со своего счёта в банке ОАЭ, отдайте наличные дирхамы менеджеру Barkat или отправьте свой USDT.',
    safe_lead='Если кто-то просит это от имени Barkat, это не мы. Остановитесь и напишите в поддержку.', faq_h='Перед переводом'),
- 'hi': dict(home='घर', work='', stk_ae='मार्केट से ज़्यादा', stk_ru='फीस', recv='{v} मिल गए', toast2='माँ · UPI · अभी-अभी',
+ 'hi': dict(m_h='टॉप-अप का तरीका', m_bank='बैंक या USDT', m_cash='कैश', home='घर', work='', stk_ae='मार्केट से ज़्यादा', stk_ru='फीस', recv='{v} मिल गए', toast2='माँ · UPI · अभी-अभी',
    more='मार्केट रेट से {v} ज़्यादा', why='Barkat क्यों', cmp_h='{a} भेजने पर परिवार को मिलते हैं',
-   cmp=[('आम एक्सचेंज हाउस', 'मार्केट से कम रेट और ऊपर से फीस'), ('मार्केट रेट', 'जो रेट बोर्ड पर दिखता है'), ('Barkat', 'मार्केट रेट +5%, कोई फीस नहीं')],
+   cmp=[('आम एक्सचेंज हाउस', 'मार्केट से कम रेट और ऊपर से फीस'), ('मार्केट रेट', 'जो रेट बोर्ड पर दिखता है'), ('Barkat', 'मार्केट रेट से +7% तक, कोई फीस नहीं')],
    less='{v} कम', most='सबसे ज़्यादा रुपये', cmp_note='आम एक्सचेंज हाउस: मार्केट रेट से 0.5% कम और हर ट्रांसफर पर 20 AED फीस। {d} का मार्केट रेट: 1 AED = ₹{m}।',
    ru_h='रूस से ट्रांसफर का खर्च', ru1='ट्रांसफर फीस। भेजी गई रकम से कुछ नहीं कटता।', ru2='उस दिन का रूस के सेंट्रल बैंक का रेट, बिना किसी मार्कअप के।', ru3='{a} भेजने पर। भेजने से पहले रुपये की सही रकम दिखती है।',
    p_dxb='दुबई और शारजाह', p_uae='UAE में कहीं भी', p_soon='जल्द आ रहा है', p_ru='रूस का कोई भी शहर', p_msk='मॉस्को और मॉस्को क्षेत्र',
    card=('बैंक खाते से ट्रांसफर', 'अपने UAE बैंक खाते से, सीधे अपने बैंक ऐप से दिरहम भेजें। न एक्सचेंज की लाइन, न टैक्सी।'),
-   ae_s2='Barkat मैनेजर को दिरहम दें, या अपना USDT भेजें।', ae_top='Barkat मैनेजर को AED कैश दें, या अपना USDT भेजें। अपने UAE बैंक खाते से ट्रांसफर जल्द आ रहा है।',
+   ae_s2='Barkat मैनेजर को दिरहम दें, या अपना USDT भेजें।', ae_top='अपने UAE बैंक खाते से दिरहम भेजें, Barkat मैनेजर को AED कैश दें, या अपना USDT भेजें।',
    safe_lead='अगर कोई Barkat के नाम पर इनमें से कुछ माँगे, तो वह हम नहीं हैं। रुकें और सपोर्ट को लिखें।', faq_h='भेजने से पहले'),
- 'ml': dict(home='വീട്', work='', stk_ae='കൂടുതൽ', stk_ru='ഫീസ്', recv='{v} ലഭിച്ചു', toast2='അമ്മ · UPI · ഇപ്പോൾ',
+ 'ml': dict(m_h='ടോപ്പ്-അപ്പ് രീതി', m_bank='ബാങ്ക് അല്ലെങ്കിൽ USDT', m_cash='ക്യാഷ്', home='വീട്', work='', stk_ae='കൂടുതൽ', stk_ru='ഫീസ്', recv='{v} ലഭിച്ചു', toast2='അമ്മ · UPI · ഇപ്പോൾ',
    more='മാർക്കറ്റ് നിരക്കിനേക്കാൾ {v} കൂടുതൽ', why='എന്തുകൊണ്ട് Barkat', cmp_h='{a} അയച്ചാൽ കുടുംബത്തിന് ലഭിക്കുന്നത്',
-   cmp=[('സാധാരണ എക്സ്ചേഞ്ച് ഹൗസ്', 'മാർക്കറ്റിനേക്കാൾ കുറഞ്ഞ നിരക്കും ഫീസും'), ('മാർക്കറ്റ് നിരക്ക്', 'നിരക്ക് ബോർഡുകളിൽ കാണുന്നത്'), ('Barkat', 'മാർക്കറ്റ് നിരക്ക് +5%, ഫീസ് ഇല്ല')],
+   cmp=[('സാധാരണ എക്സ്ചേഞ്ച് ഹൗസ്', 'മാർക്കറ്റിനേക്കാൾ കുറഞ്ഞ നിരക്കും ഫീസും'), ('മാർക്കറ്റ് നിരക്ക്', 'നിരക്ക് ബോർഡുകളിൽ കാണുന്നത്'), ('Barkat', 'മാർക്കറ്റ് നിരക്കിനേക്കാൾ +7% വരെ, ഫീസ് ഇല്ല')],
    less='{v} കുറവ്', most='ഏറ്റവും കൂടുതൽ രൂപ', cmp_note='സാധാരണ എക്സ്ചേഞ്ച് ഹൗസ്: മാർക്കറ്റ് നിരക്കിൽ നിന്ന് 0.5% കുറവും ഓരോ ട്രാൻസ്ഫറിനും 20 AED ഫീസും. {d}-ലെ മാർക്കറ്റ് നിരക്ക്: 1 AED = ₹{m}.',
    ru_h='റഷ്യയിൽ നിന്നുള്ള ട്രാൻസ്ഫറിന്റെ ചെലവ്', ru1='ട്രാൻസ്ഫർ ഫീസ്. അയയ്ക്കുന്ന തുകയിൽ നിന്ന് ഒന്നും കുറയ്ക്കില്ല.', ru2='അന്നത്തെ റഷ്യൻ സെൻട്രൽ ബാങ്ക് നിരക്ക്, മാർക്കപ്പ് ഇല്ലാതെ.', ru3='{a} അയച്ചാൽ. അയയ്ക്കുന്നതിന് മുമ്പ് കൃത്യമായ രൂപ കാണാം.',
    p_dxb='ദുബായ്, ഷാർജ', p_uae='UAE-യിൽ എവിടെയും', p_soon='ഉടൻ വരുന്നു', p_ru='റഷ്യയിലെ ഏത് നഗരവും', p_msk='മോസ്കോയും മോസ്കോ മേഖലയും',
    card=('ബാങ്ക് അക്കൗണ്ടിൽ നിന്ന്', 'നിങ്ങളുടെ സ്വന്തം UAE ബാങ്ക് അക്കൗണ്ടിൽ നിന്ന്, ബാങ്ക് ആപ്പ് വഴി തന്നെ ദിർഹം അയയ്ക്കുക. എക്സ്ചേഞ്ചിൽ ക്യൂ ഇല്ല, ടാക്സി വേണ്ട.'),
-   ae_s2='Barkat മാനേജർക്ക് ദിർഹം നൽകുക, അല്ലെങ്കിൽ സ്വന്തം USDT അയയ്ക്കുക.', ae_top='Barkat മാനേജർക്ക് AED ക്യാഷ് നൽകുക, അല്ലെങ്കിൽ സ്വന്തം USDT അയയ്ക്കുക. സ്വന്തം UAE ബാങ്ക് അക്കൗണ്ടിൽ നിന്നുള്ള ട്രാൻസ്ഫർ ഉടൻ വരുന്നു.',
+   ae_s2='Barkat മാനേജർക്ക് ദിർഹം നൽകുക, അല്ലെങ്കിൽ സ്വന്തം USDT അയയ്ക്കുക.', ae_top='സ്വന്തം UAE ബാങ്ക് അക്കൗണ്ടിൽ നിന്ന് ദിർഹം അയയ്ക്കുക, Barkat മാനേജർക്ക് AED ക്യാഷ് നൽകുക, അല്ലെങ്കിൽ സ്വന്തം USDT അയയ്ക്കുക.',
    safe_lead='Barkat-ന്റെ പേരിൽ ആരെങ്കിലും ഇവയിലേതെങ്കിലും ചോദിച്ചാൽ അത് ഞങ്ങളല്ല. നിർത്തി സപ്പോർട്ടിന് എഴുതുക.', faq_h='അയയ്ക്കുന്നതിന് മുമ്പ്'),
- 'ur': dict(home='گھر', work='', stk_ae='مارکیٹ سے زیادہ', stk_ru='فیس', recv='{v} مل گئے', toast2='امی · UPI · ابھی',
+ 'ur': dict(m_h='ٹاپ اپ کا طریقہ', m_bank='بینک یا USDT', m_cash='کیش', home='گھر', work='', stk_ae='مارکیٹ سے زیادہ', stk_ru='فیس', recv='{v} مل گئے', toast2='امی · UPI · ابھی',
    more='مارکیٹ ریٹ سے {v} زیادہ', why='Barkat کیوں', cmp_h='{a} بھیجنے پر گھر والوں کو ملتے ہیں',
-   cmp=[('عام ایکسچینج ہاؤس', 'مارکیٹ سے کم ریٹ اور اوپر سے فیس'), ('مارکیٹ ریٹ', 'جو ریٹ بورڈ پر نظر آتا ہے'), ('Barkat', 'مارکیٹ ریٹ +5٪، کوئی فیس نہیں')],
+   cmp=[('عام ایکسچینج ہاؤس', 'مارکیٹ سے کم ریٹ اور اوپر سے فیس'), ('مارکیٹ ریٹ', 'جو ریٹ بورڈ پر نظر آتا ہے'), ('Barkat', 'مارکیٹ ریٹ سے +7٪ تک، کوئی فیس نہیں')],
    less='{v} کم', most='سب سے زیادہ روپے', cmp_note='عام ایکسچینج ہاؤس: مارکیٹ ریٹ سے 0.5٪ کم اور ہر ٹرانسفر پر 20 AED فیس۔ {d} کا مارکیٹ ریٹ: 1 AED = ₹{m}۔',
    ru_h='روس سے ٹرانسفر کا خرچ', ru1='ٹرانسفر فیس۔ بھیجی گئی رقم سے کچھ نہیں کٹتا۔', ru2='اس دن کا روس کے سینٹرل بینک کا ریٹ، بغیر کسی مارک اپ کے۔', ru3='{a} بھیجنے پر۔ بھیجنے سے پہلے روپے کی صحیح رقم نظر آتی ہے۔',
    p_dxb='دبئی اور شارجہ', p_uae='UAE میں کہیں بھی', p_soon='جلد آ رہا ہے', p_ru='روس کا کوئی بھی شہر', p_msk='ماسکو اور ماسکو ریجن',
    card=('بینک اکاؤنٹ سے ٹرانسفر', 'اپنے UAE بینک اکاؤنٹ سے، سیدھا اپنی بینک ایپ سے درہم بھیجیں۔ نہ ایکسچینج کی لائن، نہ ٹیکسی۔'),
-   ae_s2='Barkat مینیجر کو درہم دیں، یا اپنا USDT بھیجیں۔', ae_top='Barkat مینیجر کو AED کیش دیں، یا اپنا USDT بھیجیں۔ اپنے UAE بینک اکاؤنٹ سے ٹرانسفر جلد آ رہا ہے۔',
+   ae_s2='Barkat مینیجر کو درہم دیں، یا اپنا USDT بھیجیں۔', ae_top='اپنے UAE بینک اکاؤنٹ سے درہم بھیجیں، Barkat مینیجر کو AED کیش دیں، یا اپنا USDT بھیجیں۔',
    safe_lead='اگر کوئی Barkat کے نام پر ان میں سے کچھ مانگے تو وہ ہم نہیں ہیں۔ رک جائیں اور سپورٹ کو لکھیں۔', faq_h='بھیجنے سے پہلے'),
 }
-# Product facts of 24.12.2026: in the UAE the client tops up with cash or own USDT; a bank transfer from the client's own UAE account (key "card") is "coming soon" until the exchange is connected.
+# Product facts of 27.12.2026: in the UAE the client tops up with cash, own USDT or a bank transfer from the client's own UAE account (key "card"). The "coming soon" mark of the bank transfer was removed on 27.12.2026; p_soon is no longer used.
 # Top-up items become (tag, title, text, where, state) in the order of the v2 design.
 for _lg in LANGS:
     _n = N[_lg]; _D = COUNTRY[('ae', _lg)]; _t = _D['topup']
     _s = list(_D['steps']); _s[1] = (_s[1][0], _n['ae_s2']); _D['steps'] = _s
-    _D['topup'] = [('AED', _t[0][1], _t[0][2], _n['p_dxb'], 'ok'), ('USDT · TRC-20', _t[2][1], _t[2][2], _n['p_uae'], 'ok'), ('AED', _n['card'][0], _n['card'][1], _n['p_soon'], 'soon')]
-    _f = [(q, _n['ae_top'] if 'USDT' in a else a) for q, a in _D['faq']]
+    _D['topup'] = [('AED', _t[0][1], _t[0][2], _n['p_dxb'], 'ok'), ('USDT · TRC-20', _t[2][1], _t[2][2], _n['p_uae'], 'ok'), ('AED', _n['card'][0], _n['card'][1], _n['p_uae'], 'ok')]
+    # the top-up answer is the one that names USDT and has no percent in it (the bonus answers name USDT too since 27.12)
+    _f = [(q, _n['ae_top'] if 'USDT' in a and '%' not in a and '٪' not in a else a) for q, a in _D['faq']]
     assert sum(1 for (q, a), (q2, a2) in zip(_D['faq'], _f) if a != a2) == 1, _lg
     _D['faq'] = _f
     _D = COUNTRY[('ru', _lg)]; _t = _D['topup']
@@ -263,13 +264,15 @@ def calc(L, c, cur, amt, quick, line):
     n = N[L['lang']]
     q = ''.join(f'<button type="button" data-q="{v}">{v:,}</button>' for v in quick)
     extra = f'<div class="more" data-extra data-t="{e(n["more"])}"></div>' if c == 'ae' else ''
-    stk = ('+5%', n['stk_ae']) if c == 'ae' else ('0 ₽', n['stk_ru'])
-    return f'''<div class="hr"><form class="calc ticket" data-c="{c}" aria-label="{e(L['you_send'])}"><div class="tk"><label for="amt-{c}">{L['you_send']}</label><span data-today></span></div>
-<div class="amt"><input id="amt-{c}" inputmode="numeric" value="{amt:,}" autocomplete="off" dir="ltr"><b>{'₽' if c == 'ru' else 'AED'}</b></div><div class="chips">{q}</div><div class="perf"></div>
+    stk = ('+7%', n['stk_ae']) if c == 'ae' else ('0 ₽', n['stk_ru'])
+    mode = (f'<div class="mode" role="group" aria-label="{e(n["m_h"])}"><button type="button" data-m="bank" class="on" aria-pressed="true">{n["m_bank"]}<b dir="ltr" data-mp="bank">+7%</b></button>'
+            f'<button type="button" data-m="cash" aria-pressed="false">{n["m_cash"]}<b dir="ltr" data-mp="cash">+5%</b></button></div>') if c == 'ae' else ''
+    return f'''<div class="hr"><form class="calc ticket{' hm' if c == 'ae' else ''}" data-c="{c}" aria-label="{e(L['you_send'])}"><div class="tk"><label for="amt-{c}">{L['you_send']}</label><span data-today></span></div>
+<div class="amt"><input id="amt-{c}" inputmode="numeric" value="{amt:,}" autocomplete="off" dir="ltr"><b>{'₽' if c == 'ru' else 'AED'}</b></div><div class="chips">{q}</div>{mode}<div class="perf"></div>
 <div class="gets">{L['gets']}</div><div class="big" data-out>₹</div>{extra}
 <div class="rows"><div><span>{L['rate']}</span><span data-r="{line}"></span></div><div><span>{L['fee']}</span><span>₹0</span></div><div><span>{L['arrives']}</span><span>{L['upi']}</span></div></div>
 <a class="b1 send" href="{BOT}" data-send>{L['send']}</a><p class="fine" data-r="note" data-c="{c}"></p>
-<div class="stk" aria-hidden="true"><div><b dir="ltr">{stk[0]}</b><small>{stk[1]}</small></div></div></form>
+<div class="stk" aria-hidden="true"><div><b dir="ltr"{' data-stk' if c == 'ae' else ''}>{stk[0]}</b><small>{stk[1]}</small></div></div></form>
 <div class="toast" aria-hidden="true"><i>{CHECK}</i><div><b data-recv data-t="{e(n['recv'])}"></b><span class="s">{n['toast2']}</span></div></div></div>'''
 
 def route(L, c):
@@ -427,7 +430,7 @@ def home_page():
     # Same full landing as the country pages. Both countries are in the page; the UAE / Russia switch swaps them in place.
     L = EN
     faq = COUNTRY[('ae', 'en')]['faq'] + [q for q in COUNTRY[('ru', 'en')]['faq'] if q not in COUNTRY[('ae', 'en')]['faq']]
-    page = head(L, 'Send money to India from Russia or UAE, no fee | Barkat', 'Send rupees to UPI or any Indian bank. Russia: Central Bank rate, cash pickup in Moscow. UAE: +5% to your transfer, no fee.', '/', ld=[ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "Barkat", "url": SITE}, faq_ld(faq)])
+    page = head(L, 'Send money to India from Russia or UAE, no fee | Barkat', 'Send rupees to UPI or any Indian bank. Russia: Central Bank rate, cash pickup in Moscow. UAE: up to +7% to your transfer, no fee.', '/', ld=[ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "Barkat", "url": SITE}, faq_ld(faq)])
     page += f'<div data-cv="ae">{country_main("ae", "en", "/")}</div><div data-cv="ru" hidden>{one_h1(uniq_ids(country_main("ru", "en", "/#ru"), "ru"))}</div>' + deep(final_and_foot(L), "ae", "en").replace('href="' + BOT, 'data-shared-bot href="' + BOT)
     return '/', page
 
