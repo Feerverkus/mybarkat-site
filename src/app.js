@@ -1,6 +1,6 @@
 // Barkat site: live rates + calculator. No libraries.
 (function () {
-  var FALLBACK = { ru: { date: '2026-12-24', rub_per_inr: 0.8862 }, ae: { date: '2026-12-24', inr_per_aed_market: 25.3, barkat_markup: 0.05 }, fallback: true };
+  var FALLBACK = { ru: { date: '2026-12-24', rub_per_inr: 0.8862 }, ae: { date: '2026-12-24', inr_per_aed_market: 25.3, barkat_markup: 0.07, barkat_markup_cash: 0.05 }, fallback: true };
   var R = FALLBACK;
   var lang = document.documentElement.lang || 'en';
   var inr = function (n) { return '₹' + Math.round(n).toLocaleString('en-IN'); };
@@ -8,8 +8,12 @@
   var dmy = function (iso) { var p = String(iso || '').split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : ''; };
   var rubPerInr = function () { return R.ru.rub_per_inr; };
   var mkt = function () { return R.ae.inr_per_aed_market; };
-  var aedB = function () { return mkt() * (1 + R.ae.barkat_markup); };
-  var conv = function (c, v) { v = Math.max(0, +v || 0); return c === 'ae' ? v * aedB() : v / rubPerInr(); };
+  // UAE bonus by top-up method: bank transfer or own USDT (barkat_markup), cash (barkat_markup_cash). The switch in the calculator sets data-m on the form.
+  var mk = function (cash) { var a = R.ae; return cash ? (a.barkat_markup_cash != null ? a.barkat_markup_cash : Math.min(a.barkat_markup, 0.05)) : a.barkat_markup; };
+  var pctS = function (x) { return '+' + String(Math.round(x * 1000) / 10) + '%'; };
+  var aedB = function (cash) { return mkt() * (1 + mk(cash)); };
+  var aeLine = function (cash) { return '1 AED = ₹' + aedB(cash).toFixed(2) + ' (' + pctS(mk(cash)) + ')'; };
+  var conv = function (c, v, cash) { v = Math.max(0, +v || 0); return c === 'ae' ? v * aedB(cash) : v / rubPerInr(); };
   // "Typical exchange house" on the page: market rate minus 0.5% and a fee of 20 AED per transfer (the page says so under the comparison).
   var house = function (v) { return Math.max(0, v - 20) * mkt() * 0.995; };
   // "A large bank's app" on the Russia pages is an estimate from one dated check, the page says so under the comparison:
@@ -39,7 +43,8 @@
   function paint() {
     q('[data-r="ru-line"]').forEach(function (e) { e.textContent = '1 ₽ = ₹' + (1 / rubPerInr()).toFixed(4) + ' (' + T.cb + ')'; });
     q('[data-r="ru-big"]').forEach(function (e) { e.textContent = '1 ₽ = ₹' + (1 / rubPerInr()).toFixed(4); });
-    q('[data-r="ae-line"]').forEach(function (e) { e.textContent = '1 AED = ₹' + aedB().toFixed(2) + ' (+' + Math.round(R.ae.barkat_markup * 100) + '%)'; });
+    q('[data-r="ae-line"]').forEach(function (e) { var f = e.closest('form.calc'); e.textContent = aeLine(!!f && f.dataset.m === 'cash'); });
+    q('[data-mp]').forEach(function (e) { e.textContent = pctS(mk(e.dataset.mp === 'cash')); });
     q('[data-r="ae-big"]').forEach(function (e) { e.textContent = '1 AED = ₹' + aedB().toFixed(2); });
     q('[data-r="date"]').forEach(function (e) { e.textContent = dmy(e.dataset.c === 'ae' ? R.ae.date : R.ru.date); });
     q('[data-row]').forEach(function (e) { e.textContent = inr(conv(e.dataset.c, e.dataset.row)); });
@@ -50,12 +55,18 @@
   function calc(f) {
     var c = f.dataset.c, input = f.querySelector('input'), out = f.querySelector('[data-out]'), extra = f.querySelector('[data-extra]'), btn = f.querySelector('[data-send]');
     var v = Math.min(c === 'ae' ? 50000 : 1000000, parseInt(String(input.value).replace(/[^0-9]/g, ''), 10) || 0);
-    var g = conv(c, v), s = inr(g), root = f.closest('[data-cv]') || document, cur = c === 'ae' ? ' AED' : ' ₽';
+    var cash = c === 'ae' && f.dataset.m === 'cash';
+    var g = conv(c, v, cash), s = inr(g), root = f.closest('[data-cv]') || document, cur = c === 'ae' ? ' AED' : ' ₽';
     out.textContent = s;
     out.style.setProperty('--k', s.length <= 7 ? 1 : s.length === 8 ? 0.88 : s.length === 9 ? 0.76 : 0.66);
     if (extra) fill(extra, { v: inr(Math.max(0, g - v * mkt())) });
     if (btn) btn.textContent = T.send(s);
     q('[data-q]', f).forEach(function (b) { b.classList.toggle('on', +b.dataset.q === v); });
+    if (c === 'ae') {
+      q('[data-m]', f).forEach(function (b) { var on = (b.dataset.m === 'cash') === cash; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      var st = f.querySelector('[data-stk]'); if (st) st.textContent = pctS(mk(cash));
+      var ln = f.querySelector('[data-r="ae-line"]'); if (ln) ln.textContent = aeLine(cash);
+    }
     fill(f.parentNode.querySelector('[data-recv]'), { v: s });
     if (c === 'ru') bank(root.querySelector('[data-bank]'), v, g, cur);
     var w = root.querySelector('[data-why="' + c + '"]');
@@ -80,6 +91,8 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-q]');
     if (b) { var f = b.closest('form.calc'); f.querySelector('input').value = (+b.dataset.q).toLocaleString('en-US'); calc(f); }
+    var m = e.target.closest && e.target.closest('[data-m]');
+    if (m) { var fm = m.closest('form.calc'); fm.dataset.m = m.dataset.m; calc(fm); }
   });
   document.addEventListener('submit', function (e) { if (e.target.matches('form.calc')) e.preventDefault(); });
 
