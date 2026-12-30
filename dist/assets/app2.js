@@ -1,6 +1,6 @@
 // Barkat site: live rates + calculator. No libraries.
 (function () {
-  var FALLBACK = { ru: { date: '2026-12-24', rub_per_inr: 0.8862 }, ae: { date: '2026-12-24', inr_per_aed_market: 25.3, barkat_markup: 0.07, barkat_markup_cash: 0.05 }, fallback: true };
+  var FALLBACK = { ru: { date: '2026-12-24', rub_per_inr: 0.8862 }, ae: { date: '2026-12-24', inr_per_aed_market: 25.3, barkat_markup: 0.05, barkat_markup_cash: 0.05 }, fallback: true };
   var R = FALLBACK;
   var lang = document.documentElement.lang || 'en';
   var inr = function (n) { return '₹' + Math.round(n).toLocaleString('en-IN'); };
