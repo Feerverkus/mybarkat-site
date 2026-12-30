@@ -3,8 +3,8 @@
 import json, re, sys, urllib.request, datetime
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'rates.json'
-MARKUP = 0.07        # UAE: top-up from a bank account or with own USDT
-MARKUP_CASH = 0.05   # UAE: top-up with cash
+MARKUP = 0.05        # UAE: top-up from a bank account or with own USDT
+MARKUP_CASH = 0.05   # UAE: top-up with cash. The same for every method since 30.12.2026; the bot shows one rate when the two are equal
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; BarkatRates/1.0)'}
 
 def get(url):
